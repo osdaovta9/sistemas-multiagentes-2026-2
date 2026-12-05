@@ -99,8 +99,8 @@
   grupal de la semana 11 sobre patrones de orquestación. En la sustentación presento un sistema multiagente fuera de
   línea que coordina la producción de los tres productos de mi tesis (dataset curado, algoritmo de aumentación y
   modelo de detección bayesiano para obstáculos subacuáticos en alta turbidez en la bahía de Cartagena) y lo comparo
-  contra dos líneas base. Por último, describo los retos de SemEval-2027 en los que me estoy preparando:
-  Task 2 (DiCo-NLI) y MMCultureQA.</p>
+  contra dos líneas base. Por último, describo los dos retos de SemEval-2027 en los que estoy
+  inscrito: Task 2 (DiCo-NLI) y MMCultureQA.</p>
 
   <h3>Respuesta a lo solicitado</h3>
   <table>
@@ -396,7 +396,7 @@ resultados (<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagent
 
 <!-- ============================ 3. RETOS ============================ -->
 <h2 class="pb">3. Retos: SemEval-2027</h2>
-<p>Me estoy preparando para dos tareas de SemEval-2027. En ambas la evaluación oficial va del 10 al 31 de enero de 2027
+<p>Estoy inscrito en dos tareas de SemEval-2027. En ambas la evaluación oficial va del 10 al 31 de enero de 2027
 y el artículo de descripción del sistema se entrega en febrero de 2027; diciembre corresponde a la fase de desarrollo.
 La Task 2 es mi reto principal.</p>
 <table>
@@ -406,7 +406,7 @@ La Task 2 es mi reto principal.</p>
   <tr><td><b>Idiomas</b></td><td>Inglés, español, euskera y mezcla (4 tracks)</td><td>22 tracks de idioma (17 disponibles; español anunciado)</td></tr>
   <tr><td><b>Métrica</b></td><td>Weighted F1, SoftCons y HardCons</td><td>BERTScore F1 (oficial)</td></tr>
   <tr><td><b>Envío</b></td><td>CodaBench, competición 18038 (CSV <code>instance_id,label</code>)</td><td>EvalAI (eval.qcri.org)</td></tr>
-  <tr><td><b>Estado</b></td><td>Entorno, datos y scorer listos; pendiente registro y línea base</td><td>Exploración; pendiente registro</td></tr>
+  <tr><td><b>Estado</b></td><td>Inscrito en CodaBench; primera línea base en dev (Track 2): Weighted F1 0,403</td><td>Inscrito; siguiente paso: datos y líneas base</td></tr>
 </table>
 <div class="caption">Tabla 8: Resumen de los dos retos.</div>
 
@@ -421,17 +421,32 @@ invertir, sin mirar el gold) y <b>HardCons</b> (ambas direcciones correctas). La
 datos se derivan de PhrasIS (titulares de noticias y pies de imagen), cuyo uso directo está prohibido para no
 contaminar la evaluación.</p>
 <ul>
-  <li><b>Tracks:</b> 1 inglés, 2 español, 3 euskera y 4 mixto (premisa e hipótesis en idiomas distintos). Tengo previsto participar en el Track 2 (español).</li>
+  <li><b>Tracks:</b> 1 inglés, 2 español, 3 euskera y 4 mixto (premisa e hipótesis en idiomas distintos). Participo en el Track 2 (español).</li>
   <li><b>Datos por track monolingüe:</b> 3.042 pares de entrenamiento (881 FORWARD, 881 BACKWARD, 802 EQUIVALENCE y 478 NEGATIVE_OTHER) y 660 de desarrollo; el track mixto tiene 18.252 y 3.960. El test se publica al abrir la evaluación.</li>
   <li><b>Referencia:</b> en el estudio piloto de los organizadores (LREC 2026, inglés) el mejor modelo fue DeBERTa-v3-base, con F1 de 0,75, SoftCons de 0,84 y HardCons de 0,79.</li>
 </ul>
 <p><b>Avance</b> (<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/06_retos_semeval2027/dico-nli/README.md">ficha del reto</a>). Cloné el repositorio oficial con los datos de entrenamiento y desarrollo, el scorer y el
 <i>starter kit</i>; monté un entorno con Python 3.12 y PyTorch con CUDA sobre mi GPU RTX 3050 de 6 GB, y verifiqué el
 scorer oficial. Al preparar el entrenamiento encontré y corregí un error del <i>starter kit</i> en Windows (<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/06_retos_semeval2027/dico-nli/fix_labels_int64_windows.patch">parche</a>): numpy crea
-las etiquetas como <code>int32</code> y la pérdida de entropía cruzada en CUDA exige <code>int64</code>. Los siguientes
-pasos son registrarme en CodaBench, correr la línea base con un encoder multilingüe (XLM-RoBERTa o mDeBERTa) sobre dev,
-y probar técnicas de consistencia, como aumentar los datos invirtiendo pares y etiquetas o forzar la coherencia en la
-inferencia, antes del cierre de la fase de desarrollo el 9 de enero de 2027.</p>
+las etiquetas como <code>int32</code> y la pérdida de entropía cruzada en CUDA exige <code>int64</code>.
+Con la inscripción en CodaBench hecha, corrí la primera línea base: <code>xlm-roberta-base</code> ajustado sobre el
+Track 2 (español) durante 4 épocas (lr 2·10⁻⁵, batch 16, longitud máxima 128, ≈ 7 min por época en la RTX 3050) y
+evaluado sobre dev con el scorer oficial (<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/06_retos_semeval2027/dico-nli/resultados_xlmr_base_track2">resultados</a>).</p>
+<table>
+  <tr><th>Época</th><th class="num">Weighted F1</th><th class="num">SoftCons</th><th class="num">HardCons</th></tr>
+  <tr><td>1</td><td class="num">0,212</td><td class="num">0,051</td><td class="num">0,029</td></tr>
+  <tr><td>2</td><td class="num">0,344</td><td class="num">0,296</td><td class="num">0,195</td></tr>
+  <tr><td>3</td><td class="num">0,408</td><td class="num">0,480</td><td class="num">0,329</td></tr>
+  <tr><td>4 (final)</td><td class="num">0,403</td><td class="num best">0,498</td><td class="num best">0,343</td></tr>
+  <tr><td><i>Referencia piloto (DeBERTa-v3-base, inglés)</i></td><td class="num"><i>0,75</i></td><td class="num"><i>0,84</i></td><td class="num"><i>0,79</i></td></tr>
+</table>
+<div class="caption">Tabla 9: Línea base XLM-R en dev del Track 2 (<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/06_retos_semeval2027/dico-nli/resultados_xlmr_base_track2/scores_final_dev.json">puntajes oficiales</a>, <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/06_retos_semeval2027/dico-nli/resultados_xlmr_base_track2/predicciones_final_dev.csv">predicciones</a>).</div>
+<p>La línea base queda lejos de la referencia del piloto, pero la consistencia sigue subiendo en la última época, así
+que faltan épocas y ajuste de hiperparámetros. El fallo más claro es que el modelo <b>nunca predice
+<code>NEGATIVE_OTHER</code></b> (F1 = 0): trata como implicación pares que no lo son, como «Un hombre» → «Un niño». Los
+siguientes pasos son ajustar la línea base (más épocas, tasa de aprendizaje y Optuna), probar
+<code>mdeberta-v3-base</code> y técnicas de consistencia, como aumentar los datos invirtiendo pares y etiquetas o forzar
+la coherencia en la inferencia, antes del cierre de la fase de desarrollo el 9 de enero de 2027.</p>
 <p>El reto se conecta con el curso: forzar que las predicciones en ambas direcciones sean coherentes es la misma idea
 del crítico que rechaza con evidencia en el debate generador–crítico de mi presentación final, aplicada a la salida de
 un modelo.</p>
@@ -445,8 +460,8 @@ y Task 2 con la pregunta escrita. Cada idioma es un track con ranking propio. Lo
 hasta 10.000 ejemplos de entrenamiento y 1.000 de desarrollo por track; el audio de entrenamiento es sintético y el
 de test son grabaciones humanas, lo que anticipa un desfase de dominio. La métrica oficial es BERTScore F1. La organiza
 QCRI (HBKU) y el workshop se realizará junto a ACL 2027 en Kioto.</p>
-<p><b>Estado.</b> <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/06_retos_semeval2027/mmcultureqa/README.md">Documenté</a> la tarea, las reglas y el calendario. Me interesa el track de español, que los
-organizadores anunciaron pero aún no han publicado. Me falta registrarme, descargar los datos y correr las líneas
+<p><b>Estado.</b> Ya estoy inscrito en la tarea. <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/06_retos_semeval2027/mmcultureqa/README.md">Documenté</a> la tarea, las reglas y el calendario. Me interesa el track de español, que los
+organizadores anunciaron pero aún no han publicado. Me falta descargar los datos y correr las líneas
 base. Le doy prioridad a DiCo-NLI y retomaré esta tarea según el tiempo disponible antes de enero.</p>
 <p>Enlaces: <a class="fl" href="https://mmcultureqa-semeval27.github.io/">mmcultureqa-semeval27.github.io</a> · <a class="fl" href="https://github.com/mmcultureqa-semeval27/mmcultureqa">github.com/mmcultureqa-semeval27/mmcultureqa</a></p>
 

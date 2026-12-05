@@ -92,7 +92,7 @@ Dada una imagen y una pregunta sobre ella, el sistema genera una **respuesta cor
 
 ## Pendientes
 
-- [ ] Registrarse con el formulario
+- [x] Registrarse con el formulario
 - [ ] Unirse al Slack
 - [ ] Elegir tarea(s) e idioma(s)
 - [ ] Descargar datos y correr baselines

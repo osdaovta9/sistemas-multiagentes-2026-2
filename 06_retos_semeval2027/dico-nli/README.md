@@ -133,9 +133,18 @@ python -u main.py --model_path xlm-roberta-base --tokenizer_path xlm-roberta-bas
 ```
 
 Notas:
+- ⚠️ **Parche local para Windows** en `starter_kit/src/trainer/helpers/dataset_generator.py`: las etiquetas se convierten con `.long()`. Sin eso falla con `"nll_loss_forward_reduce_cuda_kernel_2d_index" not implemented for 'Int'`, porque en Windows numpy usa `int32` por defecto. Si un `git pull` choca con este cambio, volver a aplicarlo (o reportarlo como issue a los organizadores).
 - Los scripts de `SLURM/` son para clusters Linux; en Windows se usa el comando directo.
 - El ejemplo oficial usa `answerdotai/ModernBERT-base` (solo inglés); para español/euskera/mixto conviene un modelo multilingüe (`xlm-roberta-base`, `mdeberta-v3-base`).
 - Con 6 GB de VRAM: modelos *base* con `batch_size 16` y `max_length 128` van bien; los *large* necesitarán batch pequeño o acumulación de gradientes.
+
+## Experimentos propios
+
+| Fecha | Modelo | Track | Config | Weighted F1 | SoftCons | HardCons |
+|---|---|---|---|---|---|---|
+| 4-dic-2026 | xlm-roberta-base | 2 (ES), dev | 4 épocas, lr 2e-5, batch 16, max_len 128 | 0,403 | 0,498 | 0,343 |
+
+Evolución por época (dev): wF1 0,21 → 0,34 → 0,41 → 0,40; HardCons 0,03 → 0,19 → 0,33 → 0,34. **Sigue mejorando**: faltan épocas y ajuste de hiperparámetros. ~7 min por época en la RTX 3050. El error más frecuente es predecir una implicación (FORWARD/BACKWARD/EQUIVALENCE) en pares que son NEGATIVE_OTHER ("Un hombre" → "Un niño"). Log y predicciones en `repo/starter_kit/results/`.
 
 ## Baselines de referencia (piloto LREC 2026, inglés)
 
@@ -182,12 +191,13 @@ Contacto: issues de GitHub o inigo.lopez@ehu.eus.
 
 ## Pendientes
 
-- [ ] Registrarse en CodaBench
+- [x] Registrarse en CodaBench
 - [ ] Elegir tracks (el 2, español, parece natural)
 - [x] Clonar el repo (train/dev, scorer, starter kit)
 - [x] Crear entorno con Python 3.12 e instalar `starter_kit/requirements.txt` (con CUDA)
 - [x] Verificar el scorer
-- [ ] Correr el starter kit sobre dev (baseline XLM-R, track 2)
+- [x] Correr el starter kit sobre dev (baseline XLM-R, track 2)
+- [ ] Ajustar baseline (más épocas, lr, Optuna) y probar mdeberta-v3-base
 - [ ] Probar una baseline encoder (p. ej. DeBERTa / XLM-R) y medir SoftCons/HardCons
 - [ ] Explorar técnicas de consistencia (p. ej. aumentar datos invirtiendo pares y etiquetas, o forzar coherencia en la inferencia)
 - [ ] Enviar a la fase de desarrollo para validar el formato
