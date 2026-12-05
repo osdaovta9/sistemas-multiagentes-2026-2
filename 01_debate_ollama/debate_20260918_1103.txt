@@ -1,0 +1,5 @@
+Tema: ¿Se debe reducir la jornada laboral?
+Modelo: qwen3:8b
+
+Moderador: La reducción de la jornada laboral plantea un desafío: equilibrar productividad y bienestar. ¿Valentina, cómo financiaría ese cambio sin recortar salarios ni aumentar impuestos?
+

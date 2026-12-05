@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe individual SMA 2026-2 · Oscar Oviedo</title>
+<style>
+  :root { --navy:#2B3F8F; --cyan:#2DB4E1; --green:#8DC63F; --ink:#20242c; --soft:#eef6fb; }
+  @page {
+    size: letter;
+    margin: 24mm 19mm 20mm 19mm;
+    @top-left { content: url("data:image/png;base64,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"); vertical-align: bottom; padding-bottom: 3mm; }
+    @top-right { content: "Informe individual · Sistemas Multiagentes 2026-2"; font: 7.8pt "Segoe UI", Arial, sans-serif; color: #2B3F8F; vertical-align: bottom; padding-bottom: 4mm; }
+    @bottom-left { content: "Oscar Daniel Oviedo Tapia · Maestría en Ingeniería"; font: 7.8pt "Segoe UI", Arial, sans-serif; color: #777; }
+    @bottom-right { content: counter(page) " / " counter(pages); font: bold 8.5pt "Segoe UI", Arial, sans-serif; color: #2DB4E1; }
+  }
+  @page :first { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  body { font-family: Cambria, Georgia, "Times New Roman", serif; font-size: 10.6pt; line-height: 1.42; color: var(--ink); margin: 0; }
+  h2, h3, th, .caption, .card b, table { font-family: "Segoe UI", Calibri, Arial, sans-serif; }
+  h2 { font-size: 16pt; color: var(--navy); margin: 0 0 8pt; padding: 0 0 4pt; break-after: avoid; font-weight: 700;
+       border-bottom: 3px solid; border-image: linear-gradient(90deg, var(--navy) 0 45%, var(--cyan) 45% 80%, var(--green) 80%) 1; }
+  h3 { font-size: 11.6pt; color: var(--navy); margin: 14pt 0 4pt; break-after: avoid; font-weight: 600; padding-left: 7pt; border-left: 4px solid var(--cyan); }
+  p { margin: 0 0 6.5pt; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 7pt; padding-left: 18pt; }
+  li { margin-bottom: 2.5pt; }
+  li::marker { color: var(--cyan); }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; color: #1d3b7a; background: #eef3fb; padding: 0 2pt; border-radius: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 3pt; font-size: 8.9pt; break-inside: avoid; }
+  th { color: var(--navy); text-align: left; padding: 4pt 5pt; font-weight: 700; border-top: 2px solid var(--navy); border-bottom: 1.5px solid var(--cyan); background: #f4f9fd; }
+  td { border-bottom: 1px solid #e1e6ee; padding: 3.5pt 5pt; vertical-align: top; }
+  tr:last-child td { border-bottom: 2px solid var(--navy); }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .best { font-weight: 700; color: #3d7f12; }
+  .caption { font-size: 8.3pt; color: #5a6472; text-align: left; margin: 3pt 0 11pt; }
+  .caption::first-letter { color: var(--navy); }
+  figure { margin: 8pt 0 2pt; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; }
+  .strip { display: flex; gap: 6pt; justify-content: center; }
+  .strip img { width: 23%; border-radius: 3px; }
+  .box { border: 1px solid #bfe6f5; background: var(--soft); padding: 6pt 9pt; margin: 7pt 0 9pt; break-inside: avoid; border-radius: 6px; }
+  .box.warn { border-color: #f0d49a; background: #fff8ea; }
+  .box p:last-child { margin-bottom: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; margin: 6pt 0 9pt; }
+  .card { border-top: 3px solid var(--green); background: #f7faf2; padding: 6pt 8pt; break-inside: avoid; font-size: 9.8pt; }
+  .card b { color: var(--navy); display: block; margin-bottom: 2pt; }
+  .pb { break-before: page; }
+  .repo { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; color: var(--navy); }
+
+  /* Portada */
+  .cover { height: 279.4mm; position: relative; z-index: 2; background: #fff; font-family: "Segoe UI", Calibri, Arial, sans-serif; overflow: hidden; break-after: page; }
+  .cover .band { background: var(--navy); color: #fff; padding: 16mm 19mm 10mm; position: relative; }
+  .cover .band .logo { height: 17mm; }
+  .cover .band .stripe { position: absolute; left: 0; right: 0; bottom: -4mm; height: 4mm; background: linear-gradient(90deg, var(--cyan) 0 60%, var(--green) 60%); }
+  .cover .kicker { margin-top: 11mm; font-size: 9.5pt; letter-spacing: 2.5pt; color: var(--cyan); font-weight: 700; }
+  .cover h1 { font-size: 25pt; margin: 5pt 0 4pt; line-height: 1.15; font-weight: 700; color: #fff; }
+  .cover .sub { font-size: 11pt; color: #cfe0f5; }
+  .cover .body { padding: 10mm 19mm 0; }
+  .cover .body table { font-size: 8.4pt; }
+  .cover .body td { padding: 2.5pt 5pt; }
+  .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt 14pt; margin-bottom: 11pt; }
+  .meta div { border-left: 3px solid var(--cyan); padding-left: 6pt; font-size: 9.6pt; }
+  .meta span { display: block; font-size: 7.6pt; letter-spacing: 1pt; color: #7a8594; text-transform: uppercase; }
+  .cover h3 { font-family: "Segoe UI", Arial, sans-serif; }
+  .resumen { font-family: Cambria, Georgia, serif; font-size: 9.8pt; line-height: 1.38; }
+  .cover .foot { position: absolute; left: 19mm; right: 19mm; bottom: 10mm; display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #d5dbe5; padding-top: 6pt; font-size: 8pt; color: #6a7482; }
+  .cover .foot img { height: 12mm; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PORTADA ============================ -->
+<section class="cover">
+  <div class="band">
+    <img class="logo" src="img/utb_logo_blanco.png" alt="Universidad Tecnológica de Bolívar">
+    <div class="kicker">INFORME INDIVIDUAL DEL SEMESTRE · 2026-2</div>
+    <h1>Desarrollos, sustentación final y retos en Sistemas Multiagentes</h1>
+    <div class="sub">Maestría en Ingeniería · Facultad de Ingeniería</div>
+    <div class="stripe"></div>
+  </div>
+  <div class="body">
+    <div class="meta">
+      <div><span>Estudiante</span>Oscar Daniel Oviedo Tapia</div>
+      <div><span>Programa</span>Maestría en Ingeniería</div>
+      <div><span>Asignatura</span>Sistemas Multiagentes</div>
+      <div><span>Docente</span>Jairo Enrique Serrano Castaneda</div>
+      <div><span>Institución</span>Universidad Tecnológica de Bolívar</div>
+      <div><span>Fecha de entrega</span>4 de diciembre de 2026</div>
+    </div>
+    <div class="box"><p><b class="repo">Soporte verificable:</b> todo el código, los resultados, las presentaciones y este informe están en <span class="repo">github.com/osdaovta9/sistemas-multiagentes-2026-2</span>. La sección 1.5 indica la carpeta de cada entregable.</p></div>
+
+    <h3 style="margin-top:4pt">Resumen</h3>
+  <p class="resumen">Este informe responde a los tres puntos solicitados para la sesión del 5 de diciembre. En desarrollos recojo
+  mis trabajos individuales del curso: un debate político entre agentes locales sobre Ollama con métricas automáticas
+  y un servidor MCP; su evolución a un chat grupal de seis agentes con turno por subasta (Contract Net) que opera en
+  Telegram; y la evaluación de una política multiagente con MADDPG sobre PettingZoo/MPE. También incluyo la exposición
+  grupal de la semana 11 sobre patrones de orquestación. En la sustentación presento un sistema multiagente fuera de
+  línea que coordina la producción de los tres productos de mi tesis (dataset curado, algoritmo de aumentación y
+  modelo de detección bayesiano para obstáculos subacuáticos en alta turbidez en la bahía de Cartagena) y lo comparo
+  contra dos líneas base. Por último, describo los retos de SemEval-2027 en los que me estoy preparando:
+  Task 2 (DiCo-NLI) y MMCultureQA.</p>
+
+  <h3>Respuesta a lo solicitado</h3>
+  <table>
+    <tr><th style="width:28%">Punto solicitado</th><th style="width:13%">Sección</th><th>Contenido y anexos</th></tr>
+    <tr><td>1. Desarrollos y repositorios</td><td>Sección 1</td><td>Tres desarrollos individuales y una exposición grupal, con resultados, métricas y ubicación de los entregables.</td></tr>
+    <tr><td>2. Sustentación de la presentación final</td><td>Sección 2</td><td>Problema, arquitectura, ciclo de curación, hipótesis refutable y resultados del demo. Anexos: <code>05_presentacion.pptx</code>, notebook y guion.</td></tr>
+    <tr><td>3. Reto en el que participo</td><td>Sección 3</td><td>SemEval-2027 Task 2 (DiCo-NLI) y MMCultureQA: objetivo, datos, métricas, calendario y estado.</td></tr>
+  </table>
+  </div>
+  <div class="foot"><div>Cartagena de Indias · Diciembre de 2026</div><img src="img/utb_ingenieria.png" alt="Facultad de Ingeniería"></div>
+</section>
+
+<!-- ============================ 1. DESARROLLOS ============================ -->
+<h2 class="pb">1. Desarrollos y repositorios</h2>
+<p>Durante el semestre hice tres desarrollos individuales y participé en una exposición en grupo. La Tabla 1 los resume
+con su fecha, su modalidad y dónde se pueden consultar.</p>
+
+<table>
+  <tr><th>Desarrollo o actividad</th><th>Fecha</th><th>Modalidad</th><th>Entregables</th></tr>
+  <tr><td>Debate político multiagente sobre Ollama, con métricas y servidor MCP</td><td>18 sep 2026</td><td>Individual</td><td><code>01_debate_ollama/</code></td></tr>
+  <tr><td>Chat grupal multiagente (Gemma + web + Telegram)</td><td>24–25 sep 2026</td><td>Individual</td><td><code>02_chat_multiagente_telegram/</code></td></tr>
+  <tr><td>Evaluación de una política multiagente: MADDPG en PettingZoo/MPE</td><td>2 oct 2026</td><td>Individual</td><td><code>03_evaluacion_marl_pettingzoo/</code></td></tr>
+  <tr><td>Exposición de la semana 11: patrones de orquestación</td><td>23 oct 2026</td><td>Grupal (5)</td><td><code>04_exposicion_semana11/</code> (resumen)</td></tr>
+  <tr><td>SMA para los tres productos de la tesis (presentación final)</td><td>Nov 2026</td><td>Individual</td><td><code>05_presentacion_final_sma_tesis/</code></td></tr>
+  <tr><td>SemEval-2027: Task 2 (DiCo-NLI) y MMCultureQA</td><td>Dic 2026 – ene 2027</td><td>Reto internacional</td><td><code>06_retos_semeval2027/</code></td></tr>
+</table>
+<div class="caption">Tabla 1: Desarrollos y actividades del periodo 2026-2.</div>
+
+<h3>1.1 Debate político multiagente sobre Ollama (individual)</h3>
+<p>Fue mi primer sistema del curso. Tres agentes locales conversan por consola sobre un tema de política pública:
+un <b>Moderador</b> neutral que abre, pregunta y cierra con un resumen, <b>Valentina</b> (economista, perspectiva
+progresista) y <b>Andrés</b> (abogado y empresario, perspectiva conservadora). Cada agente tiene su propio
+<i>prompt</i> de sistema con reglas explícitas: un párrafo con límite de palabras, responder a lo último que se dijo,
+no repetir argumentos, reconocer los buenos puntos del otro, no insultar y no imitar a políticos reales. Corre sobre
+<code>qwen3:8b</code> en Ollama, ajustado para una GPU RTX 3050 de 6 GB (contexto de 4.096 tokens y modo de
+razonamiento desactivado).</p>
+<p>Para no evaluar los debates “a ojo” escribí <code>metricas_debate.py</code>, que calcula sin librerías externas el
+cumplimiento de la longitud, la repetición entre intervenciones, la riqueza léxica (TTR), cuántas veces cada debatiente
+nombra al rival o abre concediendo, y si el moderador dirige bien las preguntas. Por último, en
+<code>servidor_mcp.py</code> expuse el debate como una herramienta del <i>Model Context Protocol</i>
+(<code>generar_debate(tema, rondas)</code>), de modo que otro agente pueda pedir un debate y recibir la transcripción.</p>
+
+<table>
+  <tr><th>Tema</th><th class="num">Turnos</th><th class="num">Palabras/turno</th><th class="num">Cumple longitud</th><th class="num">Enrutamiento correcto</th></tr>
+  <tr><td>¿Aumentar impuestos para financiar salud y educación?</td><td class="num">10</td><td class="num">77,2</td><td class="num">100 %</td><td class="num">100 %</td></tr>
+  <tr><td>Seguridad en Colombia</td><td class="num">10</td><td class="num">82,3</td><td class="num">83 %</td><td class="num">67 %</td></tr>
+  <tr><td>Educación pública</td><td class="num">10</td><td class="num">84,7</td><td class="num">67 %</td><td class="num">100 %</td></tr>
+</table>
+<div class="caption">Tabla 2: Métricas automáticas de tres de los seis debates generados el 18 de septiembre (<code>resultados.csv</code>).</div>
+<p>Las métricas mostraron dos problemas que motivaron el siguiente desarrollo: con dos voces fijas el debate se vuelve
+predecible, y el orden de turnos rígido (moderador → Valentina → Andrés) no deja que hable quien tiene algo que aportar.</p>
+
+<h3>1.2 Chat grupal multiagente con Gemma, búsqueda web y Telegram (individual)</h3>
+<p>Es la evolución del debate. Seis agentes con oficio y personalidad propios (periodista de datos, ingeniero,
+socióloga, emprendedor, abogada y filósofo) más un <b>Coordinador</b> conversan sobre el tema que se les proponga.
+Corre sobre Gemma 3 en Google Colab, los agentes consultan la web (DuckDuckGo con respaldo en Wikipedia) antes de
+opinar y el sistema puede operar en el notebook o en un grupo real de Telegram, con un bot por agente.</p>
+<p><b>Turno por subasta.</b> El turno de palabra se trata como un recurso escaso. El Coordinador emite un
+<code>cfp</code>, cada agente responde con un <code>propose</code> cuya puja es una función de utilidad, y el
+Coordinador adjudica con <code>accept-proposal</code> al mejor postor (protocolo Contract Net):</p>
+<table>
+  <tr><th>Término de la puja</th><th class="num">Peso</th><th>Efecto buscado</th></tr>
+  <tr><td>Afinidad con el tema</td><td class="num">+0,40</td><td>Eficiencia: habla quien más tiene que aportar</td></tr>
+  <tr><td>Lo acaban de nombrar</td><td class="num">+0,25</td><td>Reactividad</td></tr>
+  <tr><td>Tiempo en silencio</td><td class="num">+0,20</td><td>Equidad: nadie desaparece</td></tr>
+  <tr><td>Discrepancia con el último que habló</td><td class="num">+0,15</td><td>Que los desacuerdos se encuentren</td></tr>
+  <tr><td>Saturación reciente</td><td class="num">−0,35</td><td>Anti-monopolio</td></tr>
+</table>
+<div class="caption">Tabla 3: Función de utilidad de la subasta del turno (más un ruido de 0 a 0,15 para evitar empates).</div>
+<p><b>Conceptos del curso aplicados.</b> Cada agente tiene una ficha PEAS y verifica seis invariantes antes de
+publicar (longitud, citas que existan en el registro de fuentes, sin insultos, no hablar dos veces seguidas, sin
+mensajes vacíos y formato de chat); si falla, reintenta una vez y, si vuelve a fallar, cede el turno con un
+<code>failure</code> registrado (modo de fallo seguro). Los mensajes usan performativas FIPA (<code>inform</code>,
+<code>propose</code>, <code>agree</code>, <code>disagree</code>…), con <code>conversation_id</code>,
+<code>in_reply_to</code> y UUID para deduplicar. La clase <code>Canal</code> separa el protocolo conceptual del de red:
+los agentes no saben si hablan por el notebook o por Telegram. Para evitar que el grupo derive a la complacencia o a la
+polarización, al abrir cada tema se sortea una postura por agente y un lazo de control simétrico baja el tono si hay
+muchas objeciones seguidas o frena el consenso por cortesía si todos se dan la razón.</p>
+<p><b>Métricas.</b> Cada corrida reporta la equidad (Gini del reparto de mensajes, objetivo &lt; 0,30), la tasa de
+desacuerdo (rango sano de objeciones entre 15 % y 35 %), la cobertura documental, la integridad del protocolo, las
+violaciones de invariantes y el costo (latencia y búsquedas), y exporta la conversación con la bitácora de pujas.</p>
+<div class="box warn"><p><b>Limitación declarada.</b> La lógica se verificó con un modelo y una API de Telegram
+simulados; queda pendiente validarla de punta a punta con Gemma y Telegram reales. La verificación de citas comprueba
+que la fuente exista, no que respalde la afirmación.</p></div>
+
+<h3>1.3 Evaluación de una política multiagente: MADDPG en PettingZoo/MPE (individual)</h3>
+<p>Lo entregué el 2 de octubre de 2026. El objetivo no era solo entrenar algo que funcione, sino poder defender con
+evidencia si funciona mejor que alternativas simples. Usé <code>simple_spread_v3</code> (paquete <code>mpe2</code>):
+tres agentes cooperativos deben cubrir tres <i>landmarks</i> sin chocar, con observación local de 18 valores y acción
+continua de 5 dimensiones. Implementé <b>MADDPG</b> desde cero en PyTorch (entrenamiento centralizado con un crítico
+que ve el estado global y las acciones de todos, y ejecución descentralizada), y lo comparé con una política aleatoria y
+una heurística voraz que va al <i>landmark</i> más cercano sin coordinarse.</p>
+<p>El protocolo separa estrictamente las semillas de entrenamiento (0, 1, 2) de las de evaluación (1000 a 1006),
+verificado por aserción en el código. Esa aserción me permitió encontrar un error real: la primera versión derivaba
+semillas de entrenamiento que, para una semilla, coincidían con las de evaluación. Como ablación varié
+<code>local_ratio</code> ∈ {0; 0,5; 1}, el parámetro nativo que reparte la recompensa entre la cobertura compartida y
+la penalización individual por colisión. Métricas: retorno, tasa de éxito, colisiones, longitud del episodio,
+equidad (índice de Jain sobre el costo) y costo de entrenamiento.</p>
+
+<table>
+  <tr><th>Política</th><th class="num">Retorno (media ± dt)</th><th class="num">Éxito</th><th class="num">Equidad (Jain)</th><th class="num">Colisiones / ep.</th><th class="num">Episodios de entren.</th></tr>
+  <tr><td>Aleatoria</td><td class="num">−65,72 ± 23,04</td><td class="num">0 %</td><td class="num">1,000</td><td class="num">0,57 ± 1,05</td><td class="num">0</td></tr>
+  <tr><td>Heurística (landmark más cercano)</td><td class="num best">−37,02 ± 24,02</td><td class="num best">29 %</td><td class="num">0,996</td><td class="num">3,86 ± 3,09</td><td class="num">0</td></tr>
+  <tr><td>MADDPG (λ = 0,5)</td><td class="num">−70,74 ± 22,16</td><td class="num">0 %</td><td class="num">1,000</td><td class="num">0,62 ± 1,02</td><td class="num">1.200 (3 × 400)</td></tr>
+  <tr><td>Ablación: MADDPG (λ = 0,0)</td><td class="num">−143,87 ± 23,79</td><td class="num">0 %</td><td class="num">1,000</td><td class="num">1,05 ± 1,45</td><td class="num">1.200</td></tr>
+  <tr><td>Ablación: MADDPG (λ = 1,0)</td><td class="num">−2,10 ± 2,32</td><td class="num">0 %</td><td class="num">0,820</td><td class="num">1,05 ± 1,16</td><td class="num">1.200</td></tr>
+</table>
+<div class="caption">Tabla 4: Evaluación en 7 semillas no vistas (corrida de referencia con 400 episodios por semilla; costo total ≈ 7 min en CPU).</div>
+
+<p><b>Resultados.</b> Con este presupuesto reducido MADDPG <b>no superó</b> a la política aleatoria ni se acercó a la
+heurística, y lo reporté así, en la misma tabla y con el mismo formato. La curva de entrenamiento muestra una mejora
+real pero lenta, coherente con que la literatura entrena MADDPG en este entorno durante decenas de miles de episodios.
+La ablación sí confirmó lo que predije al leer el código del entorno: con λ = 1 desaparece la señal de cobertura y
+quedarse quieto es óptimo, así que el retorno converge a ≈ 0 y es la variante que peor reparte el costo (Jain 0,82);
+con λ = 0 los agentes persiguen los <i>landmarks</i> sin freno ante las colisiones y obtienen el peor retorno. También
+generé un GIF con trayectorias reales de entrenamiento, que muestra otro resultado negativo: en una semilla el agente
+dejó de estar inmóvil pero su movimiento no se volvió dirigido.</p>
+
+<figure><img src="img/ref_curva_entrenamiento.png" style="width:62%"></figure>
+<div class="caption">Figura 1: Curva de entrenamiento de MADDPG (media ± desviación estándar entre 3 semillas de entrenamiento).</div>
+<figure><img src="img/ref_comparacion_lineas_base.png" style="width:92%"></figure>
+<div class="caption">Figura 2: Comparación de MADDPG contra las líneas base aleatoria y heurística en las semillas de evaluación.</div>
+<figure class="strip">
+  <img src="img/cuadro_sin_entrenar.png">
+  <img src="img/cuadro_entrenado_inicio.png">
+  <img src="img/cuadro_entrenado_medio.png">
+  <img src="img/cuadro_entrenado_fin.png">
+</figure>
+<div class="caption">Figura 3: Cuadros del GIF de progreso: episodio 0 sin entrenar y episodio 1.399 (inicio, mitad y cierre con cámara ampliada).</div>
+<p>El entregable incluye el notebook reproducible en Colab, un README con la ficha del ambiente verificada contra el
+código fuente instalado, los límites de validez, una presentación en Beamer de 17 láminas y el manifiesto de uso de IA.</p>
+
+<h3>1.4 Exposición de la semana 11: patrones de orquestación (grupal)</h3>
+<p>El 23 de octubre de 2026 la presentamos con Melanie Valiente, Carlos Agamez, Harold Lagares y Jesús Martínez.
+Partimos de una pregunta práctica: cuándo se justifica coordinar varios agentes en vez de dejar el trabajo a uno solo.
+Repartir el trabajo especializa y paraleliza, pero agrega mensajes, esperas, contexto duplicado y conflictos por
+recursos compartidos; por eso defendimos que una topología multiagente debe demostrar una mejora medible frente a un
+agente único con el mismo presupuesto, no justificarse por tener más roles.</p>
+<table>
+  <tr><th style="width:22%">Patrón</th><th>Para qué sirve</th></tr>
+  <tr><td>Pipeline</td><td>Etapas en orden fijo; si falta un dato se pide a la fuente en lugar de inventarlo.</td></tr>
+  <tr><td>Supervisor</td><td>Varios especialistas proponen y una sola autoridad integra, verifica restricciones globales y decide.</td></tr>
+  <tr><td>Router</td><td>Una política activa la rama que corresponde o pide aclaración si falta un dato esencial.</td></tr>
+  <tr><td>Handoff</td><td>El control pasa a otro especialista conservando el identificador, el contexto y la evidencia.</td></tr>
+  <tr><td>Map-reduce</td><td>El trabajo se divide en lotes paralelos y se revisan los conflictos globales antes de publicar.</td></tr>
+  <tr><td>Blackboard</td><td>Estado común versionado: las propuestas se separan de las decisiones y se rechazan escrituras sobre versiones vencidas.</td></tr>
+  <tr><td>Debate y consenso</td><td>Las críticas se apoyan en restricciones observables; un acuerdo por votación no garantiza que los datos sean válidos.</td></tr>
+</table>
+<div class="caption">Tabla 5: Patrones recorridos en la exposición.</div>
+<p>También tratamos los contratos de mensajes (emisor, destino, versión, evidencia y plazo), los límites de llamadas y
+de tiempo, y fallos típicos como la doble asignación de un recurso o las respuestas fuera de plazo. Cerramos con un caso
+de logística portuaria en Cartagena, donde camiones y barcazas compiten por una misma grúa, y con un taller de
+inyección de fallos entre equipos. Tres de estos patrones (Blackboard, Supervisor y Debate) son la base de mi
+presentación final (sección 2).</p>
+
+<h3>1.5 Ubicación de los entregables</h3>
+<p>Todo el material está publicado en el repositorio <span class="repo">github.com/osdaovta9/sistemas-multiagentes-2026-2</span>, organizado en una carpeta por entregable. El historial de cambios del repositorio y las fechas de los archivos sirven como soporte verificable.</p>
+<table>
+  <tr><th style="width:36%">Carpeta del repositorio</th><th>Contenido</th></tr>
+  <tr><td><code>01_debate_ollama/</code></td><td>Debate sobre Ollama, métricas automáticas, servidor MCP, seis transcripciones y tabla de métricas.</td></tr>
+  <tr><td><code>02_chat_multiagente_telegram/</code></td><td>Chat grupal de seis agentes con subasta del turno y servicio de Telegram; documentación de diseño.</td></tr>
+  <tr><td><code>03_evaluacion_marl_pettingzoo/</code></td><td>Notebook de MADDPG, README, presentación Beamer, figuras, GIF, scripts para regenerarlo y manifiesto de IA.</td></tr>
+  <tr><td><code>04_exposicion_semana11/</code></td><td>Resumen de la exposición grupal de patrones de orquestación.</td></tr>
+  <tr><td><code>05_presentacion_final_sma_tesis/</code></td><td>Presentación final (<code>05_presentacion.pptx</code>), notebook del demo, resultados, figuras, propuesta de integración y guion.</td></tr>
+  <tr><td><code>06_retos_semeval2027/</code></td><td>Fichas de los retos DiCo-NLI y MMCultureQA y la corrección al <i>starter kit</i>.</td></tr>
+  <tr><td><code>informe/</code></td><td>Este informe en PDF y su fuente HTML.</td></tr>
+</table>
+<div class="caption">Tabla 6: Entregables del semestre.</div>
+
+<!-- ============================ 2. SUSTENTACIÓN ============================ -->
+<h2 class="pb">2. Sustentación de la presentación final: un SMA para producir los tres productos de la tesis</h2>
+<p>Para la presentación final integré el curso con mi tesis de maestría, <i>Bayesian Underwater Obstacle Detection in
+High-Turbidity Environments Using Deep Learning: Dataset and Model with Uncertainty Quantification for the Cartagena
+de Indias Bay</i> (directores: Juan Carlos Martínez Santos, UTB, y CC Francisco Javier Guevara Arismendy, Armada de
+Colombia / COTECMAR). La propuesta es un sistema multiagente <b>fuera de línea</b> que coordina la producción de los
+tres productos de la tesis. Es ingeniería de datos y de entrenamiento, no un agente que navega. Resumo el argumento
+siguiendo el orden de las diez diapositivas.</p>
+
+<h3>2.1 El problema y los tres productos</h3>
+<p>El sedimento que trae el Canal del Dique eleva la turbidez de la bahía hasta ≈ 450 NTU. No existe un dataset
+público etiquetado para ese régimen, y los detectores de referencia (WA-YOLO, YSOOB) son deterministas y se validaron
+en agua clara. Con captura de 8 bits la señal se pierde por encima de unos 200 a 290 NTU, así que el modelo tiene que
+poder decir “no estoy seguro”. La tesis entrega tres productos:</p>
+<ol>
+  <li><b>Dataset curado</b> (OE1): ≥ 12.000 imágenes entre 5 y 450 NTU, 7 supercategorías, κ de Cohen ≥ 0,8 entre anotadores, publicado en Zenodo.</li>
+  <li><b>Algoritmo de aumentación</b> (OE2): modelo físico de Akkaynak–Treibitz con coeficiente de dispersión β<sub>c</sub>(N), velo B<sup>∞</sup> y distancia d(x), que sintetiza turbidez de 5 a 450 NTU sobre cualquier imagen.</li>
+  <li><b>Modelo de detección bayesiano</b> (OE3): MC-Dropout con mAP@0.5 ≥ 70 % y ECE ≤ 0,05, separando incertidumbre aleatoria y epistémica.</li>
+</ol>
+<p>Hoy existen el prototipo de aumentación y el estimador de turbidez sin referencia (TPI); aún no hay datos de campo
+anotados ni modelo entrenado.</p>
+
+<h3>2.2 Cuellos de botella que un SMA puede resolver</h3>
+<div class="grid2">
+  <div class="card"><b>Anotación costosa</b>4 anotadores + 1 revisor y meta de κ de Cohen ≥ 0,8. Que el revisor vea todo no escala a 12.000 imágenes. → Consenso por regla + revisión humana (HITL).</div>
+  <div class="card"><b>Cobertura NTU desbalanceada</b>El campo aporta pocas imágenes de alta turbidez (pico en agosto–septiembre, riesgo de El Niño). → Supervisor: AgenteCurador.</div>
+  <div class="card"><b>Aumentación sin calibrar</b>Una muestra sintética puede saturarse o quedar sin señal en 8 bits y entrar igual al dataset; el TPI premió reconstrucciones ruidosas en 10 de 10 imágenes. → Debate generador–crítico.</div>
+  <div class="card"><b>Sin realimentación modelo → datos</b>Nada conecta “dónde falla el modelo” con “qué datos faltan”. → AgenteEvaluador → AgenteCurador.</div>
+</div>
+<p>El hueco común es de <b>coordinación</b>: varias fuentes producen información que hay que conciliar, validar y
+versionar. Por eso tiene sentido hablar de agentes.</p>
+
+<h3>2.3 ¿Por qué un SMA y no un pipeline monolítico?</h3>
+<p>Apliqué los criterios de descarte de la semana 1. ¿Basta un algoritmo determinista? No del todo: el pipeline lineal
+funciona, pero no concilia desacuerdos, no rechaza muestras inválidas ni reacciona a dónde falla el modelo; por eso es
+la línea base <code>Monolitico</code>. ¿Los objetivos son idénticos? No: hay conflicto entre la calidad de las
+etiquetas y la carga del revisor, y entre la cantidad de datos sintéticos y su validez física. ¿La latencia es crítica?
+No, el proceso es fuera de línea. Agregué una segunda línea base fuerte, <code>RevisionTotal</code>, en la que el
+revisor humano revisa todo. La justificación queda atada a una hipótesis refutable:</p>
+<div class="box"><p><b>Hipótesis refutable.</b> «Frente al pipeline monolítico, el SMA produce un dataset con menos
+ruido de etiquetas y cero muestras sintéticas físicamente inválidas, con menor carga para el revisor que la revisión
+total, y un modelo con mejor exactitud y menor ECE en alta turbidez (≥ 200 NTU).» Si el demo no la sostiene, la
+integración no se justifica.</p></div>
+
+<h3>2.4 Arquitectura: agentes alrededor de un Blackboard</h3>
+<p>El diseño combina tres técnicas y una topología del curso: <b>Blackboard</b> (estado compartido versionado que
+separa observación, propuesta y decisión, con procedencia y control de concurrencia optimista), <b>consenso por regla
+con aprobación humana ligada a versión</b>, <b>debate generador–crítico</b> y un <b>Supervisor</b>. Descarté a
+propósito las subastas (no hay recursos escasos que asignar), MARL (no hay un entorno con recompensas) y los workflows
+durables completos (quedan como trabajo futuro). Los agentes son:</p>
+<ul>
+  <li><b>AgenteIngesta</b> y <b>AgenteTurbidez</b>: filtran los <i>frames</i> por nitidez y publican el NTU estimado con su incertidumbre.</li>
+  <li><b>Anotador1…Anotador4</b>: proponen la clase de cada muestra.</li>
+  <li><b>AgenteAdjudicador</b>: decide automáticamente con mayoría ≥ 3 de 4 y κ de Cohen del lote ≥ 0,8; si no, escala al <b>RevisorHumano</b> con <code>request(muestra@versión)</code>.</li>
+  <li><b>AgenteCurador</b> (Supervisor): mide la cobertura clase × bin NTU, pide muestras sintéticas para los bins débiles y es el único que publica <code>dataset_v1</code>, <code>v2</code> y <code>v3</code>.</li>
+  <li><b>AgenteSintetizador</b> (generador): propone lotes con la física de Akkaynak–Treibitz.</li>
+  <li><b>AgenteValidador</b> (crítico): acepta o rechaza con evidencia según tres reglas: REG-1 monotonía con el NTU, REG-2 señal perdida (contraste &lt; 2 niveles de gris en 8 bits) y REG-3 saturación al velo. Máximo 3 rondas; después el lote se descarta y se registra.</li>
+  <li><b>AgenteEvaluador</b>: entrena un clasificador MC-Dropout (T = 20) y devuelve exactitud y ECE por bin NTU, que el Curador usa para priorizar.</li>
+</ul>
+<p>La regla de diseño es la <b>autoridad separada</b>: quien genera no acepta, quien anota no adjudica y solo el
+Curador publica versiones. La aprobación humana va ligada a la versión: si la muestra cambia mientras el revisor
+responde, la aprobación se vuelve a pedir.</p>
+
+<figure><img src="img/04_fig_aumentacion.png" style="width:100%"></figure>
+<div class="caption">Figura 4: Algoritmo de aumentación sobre una escena en 13 niveles de NTU; se marcan las muestras que rechazó el AgenteValidador y la regla que aplicó.</div>
+<figure><img src="img/04_fig_curacion.png" style="width:100%"></figure>
+<div class="caption">Figura 5: Ciclo de curación (semilla 0): cobertura clase × bin NTU antes y después de publicar <code>dataset_v3</code>, escalamientos al revisor y rechazos del Validador por iteración.</div>
+
+<h3>2.5 Demo y resultados: escenario «Bahía sintética»</h3>
+<p>Comparé las tres configuraciones con un Monte Carlo de 10 semillas, con las mismas semillas, el mismo presupuesto de
+muestras sintéticas (630) y el mismo conjunto de prueba fijo (364 imágenes). Antes, el notebook ejecuta una
+verificación de modelos que pasó <b>12 de 12 pruebas</b> (por ejemplo, que el Blackboard rechace escrituras sobre
+versiones viejas, que el debate termine en ≤ 3 rondas y que ninguna muestra se pierda ni se duplique entre versiones).</p>
+<table>
+  <tr><th>Métrica (media ± dt, 10 semillas)</th><th class="num">Monolitico</th><th class="num">RevisionTotal</th><th class="num">SMA</th></tr>
+  <tr><td>Ruido de etiquetas ↓</td><td class="num">0,144 ± 0,019</td><td class="num">0,027 ± 0,008</td><td class="num best">0,011 ± 0,005</td></tr>
+  <tr><td>Carga del revisor (ítems) ↓</td><td class="num">0</td><td class="num">623 ± 8</td><td class="num">272 ± 13</td></tr>
+  <tr><td>Muestras inválidas aceptadas ↓</td><td class="num">22,5 ± 4,6</td><td class="num">0,2 ± 0,4</td><td class="num best">0</td></tr>
+  <tr><td>Cobertura NTU ↑</td><td class="num">0,953</td><td class="num">0,872</td><td class="num best">0,987</td></tr>
+  <tr><td>Exactitud global ↑</td><td class="num">0,881 ± 0,025</td><td class="num">0,927 ± 0,014</td><td class="num best">0,940 ± 0,013</td></tr>
+  <tr><td>Exactitud en alta turbidez ↑</td><td class="num">0,844 ± 0,040</td><td class="num">0,886 ± 0,025</td><td class="num best">0,911 ± 0,022</td></tr>
+  <tr><td>ECE en alta turbidez ↓</td><td class="num">0,158 ± 0,035</td><td class="num">0,132 ± 0,024</td><td class="num best">0,095 ± 0,012</td></tr>
+</table>
+<div class="caption">Tabla 7: Resultados del demo (<code>04_resultados_demo.txt</code>, ejecución del 20 de noviembre de 2026).</div>
+<p><b>Veredicto: la hipótesis se sostiene en los 5 criterios</b> con intervalos de confianza del 95 % pareados: menos
+ruido de etiquetas que <code>Monolitico</code>, cero muestras sintéticas inválidas, 56 % menos carga del revisor que
+<code>RevisionTotal</code>, y mejor exactitud y menor ECE en alta turbidez que <code>Monolitico</code>.</p>
+<figure><img src="img/04_fig_metricas.png" style="width:100%"></figure>
+<div class="caption">Figura 6: Monte Carlo multisemilla con bandas de dispersión (barras: media; barra negra: ± 1 dt; gris: IC 95 %; puntos: semillas).</div>
+
+<h3>2.6 Por bin NTU, sensibilidad y matices</h3>
+<p>La diferencia aparece donde importa: en el bin <code>extremo</code> la exactitud del SMA es 0,874 frente a 0,839 de
+<code>RevisionTotal</code> y 0,788 de <code>Monolitico</code>, y su ECE es 0,140 frente a 0,186 y 0,200; en el bin
+<code>bajo</code> las tres configuraciones se parecen. En el análisis de sensibilidad a la constante de dispersión κ
+∈ {0,0020; 0,0032; 0,0045} la exactitud del SMA en alta turbidez casi no cambia (0,921 a 0,929), pero el
+<code>Monolitico</code> pasa de aceptar 0,3 a 21 y a 69 muestras inválidas: ahí se ve el valor del AgenteValidador.</p>
+<figure><img src="img/04_fig_por_ntu.png" style="width:100%"></figure>
+<div class="caption">Figura 7: Exactitud, ECE e incertidumbre por bin NTU (bajo, medio, alto y extremo) para las tres configuraciones.</div>
+<p>En la sustentación presenté también los matices, antes de que los preguntaran:</p>
+<ul>
+  <li>El SMA tiene menos ruido de etiquetas que <code>RevisionTotal</code> solo por cómo se simuló: cuatro votos con errores <b>independientes</b> casi nunca fallan. Con errores correlacionados esa ventaja desaparece («el consenso no es verdad»). La ganancia robusta es la reducción de la carga del revisor, no la calidad de la etiqueta.</li>
+  <li>Esa ventaja depende de los anotadores: con el doble de error, la carga del SMA sube a ≈ 445 ítems frente a ≈ 622.</li>
+  <li>REG-2 es conservador: cerca del 80 % de sus rechazos caen sobre muestras físicamente válidas. Calibrarlo con el experimento de pecera es trabajo pendiente.</li>
+  <li>Ninguna configuración cumple la meta de la tesis de ECE ≤ 0,05 en alta turbidez.</li>
+</ul>
+<div class="box warn"><p><b>Advertencia.</b> El demo usa escenas sintéticas procedurales de 64 × 64 y anotadores y
+revisor simulados. La aumentación es la de la tesis, con constantes ilustrativas sin calibrar, y el modelo es un
+clasificador MC-Dropout simplificado, no WA-YOLO/YSOOB, por lo que no reporta mAP. Demuestra la lógica de coordinación
+para producir los tres productos, no su desempeño final.</p></div>
+
+<h3>2.7 Conclusiones y trabajo futuro</h3>
+<p>El SMA no reemplaza los tres productos: coordina a quienes los producen. Separar generar de aceptar y anotar de
+adjudicar evita que un error se propague en silencio, y el Blackboard deja por muestra la trazabilidad que exige el
+<i>Data Descriptor</i> del dataset. Como trabajo futuro quedan: calibrar κ y β<sub>c</sub>(N) con pares imagen–NTU
+medidos en la pecera y en campo; aplicar el ciclo al dataset real con anotadores en CVAT; sustituir el clasificador
+por WA-YOLO/YSOOB con MC-Dropout y medir mAP@0.5 y ECE; y usar workflows durables para campañas largas de anotación.
+Cerré con una idea de la semana 1: el número de agentes no es una medida de calidad. Aquí cada agente aporta una
+responsabilidad distinta y medible.</p>
+<p><b>Material de sustentación adjunto.</b> Envío la presentación <code>05_presentacion.pptx</code> (10 diapositivas,
+generada por <code>05_presentacion.py</code>), el notebook del demo <code>04_demo_sma_tesis.ipynb</code> con sus
+resultados (<code>04_resultados_demo.json</code> y <code>.txt</code>), la propuesta de integración
+(<code>03_propuesta_integracion.md</code>) y el guion de la exposición con las preguntas difíciles y sus respuestas
+(<code>06_guion_exposicion.md</code>).</p>
+
+<!-- ============================ 3. RETOS ============================ -->
+<h2 class="pb">3. Retos: SemEval-2027</h2>
+<p>Me estoy preparando para dos tareas de SemEval-2027. En ambas la evaluación oficial va del 10 al 31 de enero de 2027
+y el artículo de descripción del sistema se entrega en febrero de 2027; diciembre corresponde a la fase de desarrollo.
+La Task 2 es mi reto principal.</p>
+<table>
+  <tr><th style="width:16%"></th><th>Task 2: DiCo-NLI</th><th>MMCultureQA</th></tr>
+  <tr><td><b>Tema</b></td><td>Inferencia en lenguaje natural de grano fino con consistencia direccional</td><td>Preguntas y respuestas visuales con conocimiento cultural, multilingües y multimodales</td></tr>
+  <tr><td><b>Entrada / salida</b></td><td>Par de frases → una de 4 relaciones, coherente al invertir el par</td><td>Imagen + pregunta (texto o audio) → respuesta corta abierta</td></tr>
+  <tr><td><b>Idiomas</b></td><td>Inglés, español, euskera y mezcla (4 tracks)</td><td>22 tracks de idioma (17 disponibles; español anunciado)</td></tr>
+  <tr><td><b>Métrica</b></td><td>Weighted F1, SoftCons y HardCons</td><td>BERTScore F1 (oficial)</td></tr>
+  <tr><td><b>Envío</b></td><td>CodaBench, competición 18038 (CSV <code>instance_id,label</code>)</td><td>EvalAI (eval.qcri.org)</td></tr>
+  <tr><td><b>Estado</b></td><td>Entorno, datos y scorer listos; pendiente registro y línea base</td><td>Exploración; pendiente registro</td></tr>
+</table>
+<div class="caption">Tabla 8: Resumen de los dos retos.</div>
+
+<h3>3.1 Reto principal: Task 2, DiCo-NLI (Directional-Consistent Fine-Grained NLI)</h3>
+<p>La tarea clasifica pares ordenados de frases cortas (premisa → hipótesis) en cuatro relaciones:
+<code>EQUIVALENCE</code>, <code>FORWARD_ENTAILMENT</code>, <code>BACKWARD_ENTAILMENT</code> y
+<code>NEGATIVE_OTHER</code>. Lo distintivo es que evalúa la <b>consistencia direccional</b>: si un sistema dice que A
+implica B, al invertir el par debe predecir la relación inversa. Por ejemplo, «Everyone is hungry» → «Someone is
+hungry» es <code>FORWARD_ENTAILMENT</code>, y al revés debe ser <code>BACKWARD_ENTAILMENT</code>. Se inspira en el
+<i>Reversal Curse</i> de los modelos de lenguaje. Además del Weighted F1 se miden <b>SoftCons</b> (autoconsistencia al
+invertir, sin mirar el gold) y <b>HardCons</b> (ambas direcciones correctas). La organizan HiTZ/Ixa (UPV/EHU) y los
+datos se derivan de PhrasIS (titulares de noticias y pies de imagen), cuyo uso directo está prohibido para no
+contaminar la evaluación.</p>
+<ul>
+  <li><b>Tracks:</b> 1 inglés, 2 español, 3 euskera y 4 mixto (premisa e hipótesis en idiomas distintos). Tengo previsto participar en el Track 2 (español).</li>
+  <li><b>Datos por track monolingüe:</b> 3.042 pares de entrenamiento (881 FORWARD, 881 BACKWARD, 802 EQUIVALENCE y 478 NEGATIVE_OTHER) y 660 de desarrollo; el track mixto tiene 18.252 y 3.960. El test se publica al abrir la evaluación.</li>
+  <li><b>Referencia:</b> en el estudio piloto de los organizadores (LREC 2026, inglés) el mejor modelo fue DeBERTa-v3-base, con F1 de 0,75, SoftCons de 0,84 y HardCons de 0,79.</li>
+</ul>
+<p><b>Avance.</b> Cloné el repositorio oficial con los datos de entrenamiento y desarrollo, el scorer y el
+<i>starter kit</i>; monté un entorno con Python 3.12 y PyTorch con CUDA sobre mi GPU RTX 3050 de 6 GB, y verifiqué el
+scorer oficial. Al preparar el entrenamiento encontré y corregí un error del <i>starter kit</i> en Windows: numpy crea
+las etiquetas como <code>int32</code> y la pérdida de entropía cruzada en CUDA exige <code>int64</code>. Los siguientes
+pasos son registrarme en CodaBench, correr la línea base con un encoder multilingüe (XLM-RoBERTa o mDeBERTa) sobre dev,
+y probar técnicas de consistencia, como aumentar los datos invirtiendo pares y etiquetas o forzar la coherencia en la
+inferencia, antes del cierre de la fase de desarrollo el 9 de enero de 2027.</p>
+<p>El reto se conecta con el curso: forzar que las predicciones en ambas direcciones sean coherentes es la misma idea
+del crítico que rechaza con evidencia en el debate generador–crítico de mi presentación final, aplicada a la salida de
+un modelo.</p>
+<p>Enlaces: codabench.org/competitions/18038 · github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI</p>
+
+<h3>3.2 Reto 2: MMCultureQA (Multilingual Multimodal Cultural Question Answering)</h3>
+<p>Dada una imagen y una pregunta sobre ella, el sistema genera una respuesta corta y abierta en el idioma de la
+pregunta, que debe estar anclada en la imagen y ser adecuada al contexto cultural (comida, lugares, costumbres y
+objetos cotidianos). Tiene dos tareas que usan las mismas imágenes y preguntas: Task 1 con la pregunta hablada (audio)
+y Task 2 con la pregunta escrita. Cada idioma es un track con ranking propio. Los datos están en Hugging Face, con
+hasta 10.000 ejemplos de entrenamiento y 1.000 de desarrollo por track; el audio de entrenamiento es sintético y el
+de test son grabaciones humanas, lo que anticipa un desfase de dominio. La métrica oficial es BERTScore F1. La organiza
+QCRI (HBKU) y el workshop se realizará junto a ACL 2027 en Kioto.</p>
+<p><b>Estado.</b> Documenté la tarea, las reglas y el calendario. Me interesa el track de español, que los
+organizadores anunciaron pero aún no han publicado. Me falta registrarme, descargar los datos y correr las líneas
+base. Le doy prioridad a DiCo-NLI y retomaré esta tarea según el tiempo disponible antes de enero.</p>
+<p>Enlaces: mmcultureqa-semeval27.github.io · github.com/mmcultureqa-semeval27/mmcultureqa</p>
+
+</body>
+</html>

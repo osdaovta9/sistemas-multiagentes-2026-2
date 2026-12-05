@@ -1,0 +1,231 @@
+04 · Resultados del demo SMA ↔ Tesis — «Escenario Bahía sintética»
+====================================================================================================
+Fecha de ejecución: 2026-11-20 04:20:34
+Entorno: Python 3.13.16 | numpy 2.4.6 | pandas 2.2.3 | matplotlib 3.10.0 | Linux-6.6.159+-x86_64-with-glibc2.39
+Tiempo de ejecución del notebook: 214.6 s (Monte Carlo 98.3 s, sensibilidad 100.5 s)
+
+ADVERTENCIA: el demo usa escenas sintéticas procedurales y anotadores y revisor simulados. La aumentación es la de la tesis,
+con constantes ilustrativas sin calibrar. El modelo es un clasificador MC-Dropout simplificado, no WA-YOLO/YSOOB, y no reporta
+mAP real. Demuestra la lógica de coordinación para producir los tres productos, no su desempeño final.
+
+PARÁMETROS PRINCIPALES
+  κ (dispersión) = 0.0032, β⁰ = {'R': 0.28, 'G': 0.06, 'B': 0.03}, N₀ = 5.0, d(x) 0.4→4.0 m, 8 bits, ruido σ = 2.0 niveles
+  Campañas = 3 × (180 campo + 40 pecera); presupuesto sintético = 630; máx. 3 rondas de debate; 3 iteraciones
+  Error base anotadores = {'Anotador1': 0.06, 'Anotador2': 0.08, 'Anotador3': 0.1, 'Anotador4': 0.12}, ×(1 + 2.0·N/450), sesgo +20%; revisor 2% + 2%·N/450
+  Consenso: mayoría ≥ 3/4, κ de Cohen del lote ≥ 0.8 (lotes de 30); HITL: cambio durante la espera 5%
+  REG-1 Δbackscatter ≥ 0.002; REG-2 contraste ≥ 2.0 niveles; REG-3 fracción saturada ≤ 60% (tolerancia 2.0 niveles)
+  Modelo: MLP 432→64→7, Dropout 0.3, T = 20, 25 épocas; ECE 15 bins; prueba fija 364 imágenes
+
+VERIFICACIÓN DE MODELOS: 12/12 pruebas superadas
+  [OK] NTU = 5 -> sin término de dispersión (β_c = β_c⁰) y, sin atenuación de agua clara, la sintética ≈ la original
+  [OK] La transmitancia e^(−β_c(N)·d) decrece estrictamente con el NTU (todos los canales, d = 0,4; 2; 4 m)
+  [OK] La versión por lotes de la aumentación es idéntica a synthesize_turbidity (port fiel)
+  [OK] El filtro de mínimo rápido (UDCP) coincide con la erosión directa 15×15
+  [OK] Blackboard: rechaza una escritura sobre una versión vieja (concurrencia optimista)
+  [OK] Consenso: 4 votos iguales -> sin escalamiento (aunque el κ de Cohen del lote sea bajo)
+  [OK] HITL ligado a versión: si la muestra cambia durante la espera, la aprobación se vuelve a pedir
+  [OK] Debate: termina en ≤ 3 rondas y cada muestra pedida queda aceptada o descartada
+  [OK] Una muestra de 450 NTU con el objeto lejos (abajo, d ≈ 3,7 m) -> REG-2 la rechaza
+  [OK] Conservación: ninguna muestra se pierde ni se duplica entre dataset_v1 ⊂ dataset_v2 ⊂ dataset_v3
+  [OK] ECE = 0 para predicciones perfectas y seguras; MC-Dropout es estocástico en inferencia (T = 20)
+  [OK] Ingesta: los frames borrosos y fuera del agua se descartan sin perder frames válidos (semilla 0)
+
+MÉTRICAS POR CONFIGURACIÓN (Monte Carlo, 10 semillas; media ± std [IC 95 %])
+  métrica                                               Monolitico                     RevisionTotal                               SMA
+  ruido_etiquetas                   0.1439 ± 0.0194 [0.130, 0.158]    0.0267 ± 0.0082 [0.021, 0.033]    0.0106 ± 0.0048 [0.007, 0.014]
+  carga_revisor                     0.0000 ± 0.0000 [0.000, 0.000]  622.8000 ± 7.8287 [617.200, 628.400]  272.2000 ± 12.8478[263.010, 281.390]
+  muestras_rechazadas               0.0000 ± 0.0000 [0.000, 0.000]  189.0000 ± 0.0000 [189.000, 189.000]   79.0000 ± 6.6833 [74.219, 83.781]
+  muestras_invalidas_aceptadas     22.5000 ± 4.5765 [19.226, 25.774]    0.2000 ± 0.4216 [-0.102, 0.502]    0.0000 ± 0.0000 [0.000, 0.000]
+  cobertura_ntu                     0.9527 ± 0.0037 [0.950, 0.955]    0.8722 ± 0.0076 [0.867, 0.878]    0.9869 ± 0.0033 [0.985, 0.989]
+  exactitud_global                  0.8805 ± 0.0247 [0.863, 0.898]    0.9269 ± 0.0139 [0.917, 0.937]    0.9396 ± 0.0132 [0.930, 0.949]
+  ece_global                        0.1003 ± 0.0268 [0.081, 0.119]    0.0700 ± 0.0179 [0.057, 0.083]    0.0481 ± 0.0073 [0.043, 0.053]
+  exactitud_alta_turbidez           0.8435 ± 0.0403 [0.815, 0.872]    0.8863 ± 0.0252 [0.868, 0.904]    0.9107 ± 0.0223 [0.895, 0.927]
+  ece_alta_turbidez                 0.1580 ± 0.0354 [0.133, 0.183]    0.1324 ± 0.0241 [0.115, 0.150]    0.0949 ± 0.0119 [0.086, 0.103]
+
+MÉTRICAS AUXILIARES (media de 10 semillas)
+                                           Monolitico  RevisionTotal       SMA
+  kappa_cohen (medio por lote)                    NaN          0.691     0.691
+  kappa_cohen bin bajo                            NaN          0.729     0.729
+  kappa_cohen bin medio                           NaN          0.668     0.668
+  kappa_cohen bin alto                            NaN          0.574     0.574
+  kappa_cohen bin extremo                         NaN          0.349     0.349
+  ruido_etiquetas (solo reales)                 0.154          0.027     0.012
+  n_dataset                                  1222.100       1033.100  1143.100
+  n_sinteticas                                630.000        441.000   551.000
+  sintéticas en bin bajo                      196.000        196.000    10.400
+  sintéticas en bin medio                     147.000        147.000   142.500
+  sintéticas en bin alto                      147.000         98.000   212.700
+  sintéticas en bin extremo                   140.000          0.000   185.400
+  eventos de rechazo REG-1                      0.000          0.000    20.700
+  eventos de rechazo REG-2                      0.000          0.000   330.100
+  eventos de rechazo REG-3                      0.000          0.000   293.000
+    de ellos sobre muestras válidas REG-1       0.000          0.000    19.100
+    de ellos sobre muestras válidas REG-2       0.000          0.000   262.500
+    de ellos sobre muestras válidas REG-3       0.000          0.000   243.300
+  re-solicitudes HITL por versión               0.000         30.700    14.600
+  descartes falsos de ingesta                   0.000          0.000     0.000
+
+RESULTADOS POR BIN NTU (conjunto de prueba fijo; media de 10 semillas)
+                exactitud                          ece                       incertidumbre_aleatoria                       incertidumbre_epistemica                      
+                     bajo  medio   alto extremo   bajo  medio   alto extremo                    bajo  medio   alto extremo                     bajo  medio   alto extremo
+  Monolitico        0.916  0.907  0.899   0.788  0.068  0.097  0.145   0.200                   0.262  0.363  0.583   1.022                    0.096  0.109  0.092   0.092
+  RevisionTotal     0.967  0.955  0.933   0.839  0.035  0.052  0.108   0.186                   0.097  0.173  0.417   0.883                    0.039  0.051  0.054   0.063
+  SMA               0.969  0.958  0.948   0.874  0.024  0.043  0.069   0.140                   0.052  0.104  0.260   0.660                    0.029  0.045  0.041   0.058
+
+ANÁLISIS DE SENSIBILIDAD (3 semillas por punto)
+  κ de dispersión del Sintetizador (física verdadera = 0,0032):
+                          exactitud_alta_turbidez  ece_alta_turbidez  muestras_rechazadas  muestras_invalidas_aceptadas
+    kappa  config                                                                                                      
+    0.0020 Monolitico                       0.837              0.158                0.000                         0.333
+           RevisionTotal                    0.889              0.139              189.000                         0.000
+           SMA                              0.929              0.104               10.000                         0.000
+    0.0032 Monolitico                       0.855              0.133                0.000                        21.333
+           RevisionTotal                    0.895              0.127              189.000                         0.000
+           SMA                              0.921              0.089               78.667                         0.000
+    0.0045 Monolitico                       0.853              0.128                0.000                        68.667
+           RevisionTotal                    0.907              0.111              189.000                         2.667
+           SMA                              0.929              0.096              199.000                         0.000
+  Factor de error de los anotadores:
+                                ruido_etiquetas  carga_revisor  exactitud_global  exactitud_alta_turbidez
+    factor_error config                                                                                  
+    0.5          Monolitico               0.074          0.000             0.908                    0.865
+                 RevisionTotal            0.023        622.000             0.929                    0.895
+                 SMA                      0.001         71.667             0.953                    0.933
+    1.0          Monolitico               0.145          0.000             0.889                    0.855
+                 RevisionTotal            0.023        622.000             0.929                    0.895
+                 SMA                      0.009        273.333             0.948                    0.921
+    2.0          Monolitico               0.259          0.000             0.814                    0.772
+                 RevisionTotal            0.023        622.000             0.929                    0.895
+                 SMA                      0.012        444.667             0.948                    0.921
+
+EXTRACTO DE LA TRAZA (SMA, semilla 0)
+  === Iteración 1 (campaña 1) ===
+  [AgenteIngesta] 199 observaciones al Blackboard; descartados: 14 borrosos, 7 fuera del agua (descartes falsos: 0, defectos no detectados: 0)
+  [AgenteTurbidez] calibración log(NTU) = 1.315·TPI + 3.377 (r² = 0.925 en 10 pares); correlación log(NTU estimado) vs log(NTU real) = 0.900
+  [Anotador1..Anotador4] propose: 199 propuestas cada uno
+  [AgenteAdjudicador] consenso automático: 109 | escalados por mayoría insuficiente: 25 | por κ de Cohen del lote < 0,8: 65 | re-solicitudes por cambio de versión (HITL): 4
+        m7 request         AgenteAdjudicador -> RevisorHumano [revision-s0-c1-002] re:- | {'muestra': 's0-c1-002', 'version': 2, 'motivo': 'kappa_lote_bajo'}
+        m8 inform          RevisorHumano -> AgenteAdjudicador [revision-s0-c1-002] re:m7 | {'muestra': 's0-c1-002', 'clase_aprobada': 'other_waste', 'version': 2}
+        m9 request         AgenteAdjudicador -> RevisorHumano [revision-s0-c1-006] re:- | {'muestra': 's0-c1-006', 'version': 2, 'motivo': 'mayoria_insuficiente'}
+       m10 inform          RevisorHumano -> AgenteAdjudicador [revision-s0-c1-006] re:m9 | {'muestra': 's0-c1-006', 'clase_aprobada': 'plastics', 'version': 2}
+       m11 request         AgenteAdjudicador -> RevisorHumano [revision-s0-c1-007] re:- | {'muestra': 's0-c1-007', 'version': 2, 'motivo': 'kappa_lote_bajo'}
+       m12 inform          RevisorHumano -> AgenteAdjudicador [revision-s0-c1-007] re:m11 | {'muestra': 's0-c1-007', 'clase_aprobada': 'flora', 'version': 2}
+    (re-solicitud: la muestra cambió de versión durante la espera)
+       m87 request         AgenteAdjudicador -> RevisorHumano [revision-s0-c1-096] re:- | {'muestra': 's0-c1-096', 'version': 3, 'motivo': 'kappa_lote_bajo'}
+  [AgenteCurador] prioridad por bin (déficit de cobertura + debilidad del modelo): {'bajo': 0.0, 'medio': 0.645, 'alto': 0.913, 'extremo': 1.0}
+  [AgenteCurador] 21 pedidos (request) al AgenteSintetizador: geology/medio×18, flora/medio×13, fauna/medio×2, submerged_structures/medio×5, metals/medio×5, plastics/medio×8, other_waste/medio×2, geology/alto×5, flora/alto×10, fauna/alto×14, submerged_structures/alto×9, metals/alto×14, plastics/alto×14, other_waste/alto×9, geology/extremo×12, flora/extremo×12, fauna/extremo×12, submerged_structures/ …
+    -- debate del lote lote-1-01 --
+      m199 request         AgenteCurador -> AgenteSintetizador [lote-1-01] re:- | {'clase': 'flora', 'bin': 'medio', 'n': 13}
+      m200 propose         AgenteSintetizador -> AgenteValidador [lote-1-01] re:m199 | ronda 1: 13 muestras, NTU [75, 100, 150], d_far [4.0]
+      m201 accept-proposal AgenteValidador -> AgenteSintetizador [lote-1-01] re:m200 | ronda 1: 12 aceptadas
+      m202 reject-proposal AgenteValidador -> AgenteSintetizador [lote-1-01] re:m200 | ronda 1: 1 rechazadas -> syn0028@150NTU,d_far=4.0: REG-2 {'delta_backscatter': 0.0062, 'contraste_niveles': 1.19, 'frac_saturada': 0.256}
+      m203 propose         AgenteSintetizador -> AgenteValidador [lote-1-01] re:m202 | ronda 2: 1 muestras, NTU [100], d_far [4.0]
+      m204 reject-proposal AgenteValidador -> AgenteSintetizador [lote-1-01] re:m203 | ronda 2: 1 rechazadas -> syn0028@100NTU,d_far=4.0: REG-2 {'delta_backscatter': 0.0163, 'contraste_niveles': 1.9, 'frac_saturada': 0.126}
+      m205 propose         AgenteSintetizador -> AgenteValidador [lote-1-01] re:m204 | ronda 3: 1 muestras, NTU [75], d_far [4.0]
+      m206 accept-proposal AgenteValidador -> AgenteSintetizador [lote-1-01] re:m205 | ronda 3: 1 aceptadas
+      m207 inform          AgenteValidador -> Blackboard [lote-1-01] re:- | {'aceptadas': 13}
+    -- debate del lote lote-1-07 --
+      m228 request         AgenteCurador -> AgenteSintetizador [lote-1-07] re:- | {'clase': 'geology', 'bin': 'alto', 'n': 5}
+      m229 propose         AgenteSintetizador -> AgenteValidador [lote-1-07] re:m228 | ronda 1: 5 muestras, NTU [200, 250], d_far [4.0]
+      m230 accept-proposal AgenteValidador -> AgenteSintetizador [lote-1-07] re:m229 | ronda 1: 4 aceptadas
+      m231 reject-proposal AgenteValidador -> AgenteSintetizador [lote-1-07] re:m229 | ronda 1: 1 rechazadas -> syn0054@250NTU,d_far=4.0: REG-2 {'delta_backscatter': 0.0205, 'contraste_niveles': 1.37, 'frac_saturada': 0.321}
+      m232 propose         AgenteSintetizador -> AgenteValidador [lote-1-07] re:m231 | ronda 2: 1 muestras, NTU [200], d_far [4.0]
+      m233 accept-proposal AgenteValidador -> AgenteSintetizador [lote-1-07] re:m232 | ronda 2: 1 aceptadas
+      m234 inform          AgenteValidador -> Blackboard [lote-1-07] re:- | {'aceptadas': 5}
+  [AgenteValidador] rechazos en la iteración: REG-1 6, REG-2 109, REG-3 109; descartadas tras 3 rondas: 31
+  [AgenteCurador] publica dataset_v1: 378 muestras (199 reales, 179 sintéticas)
+  [AgenteEvaluador] inform -> AgenteCurador (validación de dataset_v1): bajo: exactitud 0.952, ECE 0.061 (n=21) | medio: exactitud 0.900, ECE 0.117 (n=10) | alto: exactitud 1.000, ECE 0.123 (n=49) | extremo: exactitud 0.929, ECE 0.190 (n=14)
+  === Iteración 2 (campaña 2) ===
+  [AgenteIngesta] 192 observaciones al Blackboard; descartados: 15 borrosos, 13 fuera del agua (descartes falsos: 0, defectos no detectados: 0)
+  [AgenteTurbidez] calibración log(NTU) = 1.474·TPI + 3.630 (r² = 0.800 en 10 pares); correlación log(NTU estimado) vs log(NTU real) = 0.904
+  [Anotador1..Anotador4] propose: 192 propuestas cada uno
+  [AgenteAdjudicador] consenso automático: 107 | escalados por mayoría insuficiente: 19 | por κ de Cohen del lote < 0,8: 66 | re-solicitudes por cambio de versión (HITL): 5
+      m363 request         AgenteAdjudicador -> RevisorHumano [revision-s0-c2-000] re:- | {'muestra': 's0-c2-000', 'version': 2, 'motivo': 'kappa_lote_bajo'}
+      m364 inform          RevisorHumano -> AgenteAdjudicador [revision-s0-c2-000] re:m363 | {'muestra': 's0-c2-000', 'clase_aprobada': 'geology', 'version': 2}
+      m365 request         AgenteAdjudicador -> RevisorHumano [revision-s0-c2-001] re:- | {'muestra': 's0-c2-001', 'version': 2, 'motivo': 'mayoria_insuficiente'}
+      m366 inform          RevisorHumano -> AgenteAdjudicador [revision-s0-c2-001] re:m365 | {'muestra': 's0-c2-001', 'clase_aprobada': 'geology', 'version': 2}
+      m367 request         AgenteAdjudicador -> RevisorHumano [revision-s0-c2-003] re:- | {'muestra': 's0-c2-003', 'version': 2, 'motivo': 'kappa_lote_bajo'}
+      m368 inform          RevisorHumano -> AgenteAdjudicador [revision-s0-c2-003] re:m367 | {'muestra': 's0-c2-003', 'clase_aprobada': 'flora', 'version': 2}
+    (re-solicitud: la muestra cambió de versión durante la espera)
+      m443 request         AgenteAdjudicador -> RevisorHumano [revision-s0-c2-104] re:- | {'muestra': 's0-c2-104', 'version': 3, 'motivo': 'kappa_lote_bajo'}
+  [AgenteCurador] prioridad por bin (déficit de cobertura + debilidad del modelo): {'bajo': 0.109, 'medio': 0.621, 'alto': 0.7, 'extremo': 1.046}
+  [AgenteCurador] 26 pedidos (request) al AgenteSintetizador: flora/bajo×1, fauna/bajo×1, submerged_structures/bajo×2, plastics/bajo×3, other_waste/bajo×2, geology/medio×2, flora/medio×1, fauna/medio×12, submerged_structures/medio×11, metals/medio×7, plastics/medio×9, other_waste/medio×11, geology/alto×12, flora/alto×12, fauna/alto×5, submerged_structures/alto×14, metals/alto×2, plastics/alto×7, oth …
+    -- debate del lote lote-2-12 --
+      m591 request         AgenteCurador -> AgenteSintetizador [lote-2-12] re:- | {'clase': 'geology', 'bin': 'alto', 'n': 12}
+      m592 propose         AgenteSintetizador -> AgenteValidador [lote-2-12] re:m591 | ronda 1: 12 muestras, NTU [200, 250, 300], d_far [4.0]
+      m593 accept-proposal AgenteValidador -> AgenteSintetizador [lote-2-12] re:m592 | ronda 1: 8 aceptadas
+      m594 reject-proposal AgenteValidador -> AgenteSintetizador [lote-2-12] re:m592 | ronda 1: 4 rechazadas -> syn0273@250NTU,d_far=4.0: REG-2 {'delta_backscatter': 0.0198, 'contraste_niveles': 1.45, 'frac_saturada': 0.473} | syn0278@300NTU,d_far=4.0: REG-2 {'delta_backscatter': 0.0245, 'contraste_niveles': 1.38, 'frac_saturada': 0.35} | syn0282@300NTU,d_far=4.0: REG-2+REG-3 {'delta_backscatter': 0 …
+      m595 propose         AgenteSintetizador -> AgenteValidador [lote-2-12] re:m594 | ronda 2: 4 muestras, NTU [200, 250], d_far [4.0]
+      m596 accept-proposal AgenteValidador -> AgenteSintetizador [lote-2-12] re:m595 | ronda 2: 2 aceptadas
+      m597 reject-proposal AgenteValidador -> AgenteSintetizador [lote-2-12] re:m595 | ronda 2: 2 rechazadas -> syn0282@250NTU,d_far=4.0: REG-2 {'delta_backscatter': 0.0169, 'contraste_niveles': 1.79, 'frac_saturada': 0.556} | syn0283@200NTU,d_far=4.0: REG-2 {'delta_backscatter': 0.0327, 'contraste_niveles': 1.98, 'frac_saturada': 0.017}
+      m598 propose         AgenteSintetizador -> AgenteValidador [lote-2-12] re:m597 | ronda 3: 2 muestras, NTU [200], d_far [2.8, 4.0]
+      m599 accept-proposal AgenteValidador -> AgenteSintetizador [lote-2-12] re:m598 | ronda 3: 2 aceptadas
+      m600 inform          AgenteValidador -> Blackboard [lote-2-12] re:- | {'aceptadas': 12}
+    -- debate del lote lote-2-13 --
+      m601 request         AgenteCurador -> AgenteSintetizador [lote-2-13] re:- | {'clase': 'flora', 'bin': 'alto', 'n': 12}
+      m602 propose         AgenteSintetizador -> AgenteValidador [lote-2-13] re:m601 | ronda 1: 12 muestras, NTU [200, 250, 300], d_far [4.0]
+      m603 accept-proposal AgenteValidador -> AgenteSintetizador [lote-2-13] re:m602 | ronda 1: 10 aceptadas
+      m604 reject-proposal AgenteValidador -> AgenteSintetizador [lote-2-13] re:m602 | ronda 1: 2 rechazadas -> syn0290@250NTU,d_far=4.0: REG-2 {'delta_backscatter': 0.0149, 'contraste_niveles': 1.53, 'frac_saturada': 0.116} | syn0294@250NTU,d_far=4.0: REG-2 {'delta_backscatter': 0.0128, 'contraste_niveles': 1.28, 'frac_saturada': 0.406}
+      m605 propose         AgenteSintetizador -> AgenteValidador [lote-2-13] re:m604 | ronda 2: 2 muestras, NTU [200], d_far [4.0]
+      m606 accept-proposal AgenteValidador -> AgenteSintetizador [lote-2-13] re:m605 | ronda 2: 2 aceptadas
+      m607 inform          AgenteValidador -> Blackboard [lote-2-13] re:- | {'aceptadas': 12}
+  [AgenteValidador] rechazos en la iteración: REG-1 5, REG-2 96, REG-3 112; descartadas tras 3 rondas: 22
+  [AgenteCurador] publica dataset_v2: 758 muestras (391 reales, 367 sintéticas)
+  [AgenteEvaluador] inform -> AgenteCurador (validación de dataset_v2): bajo: exactitud 1.000, ECE 0.006 (n=35) | medio: exactitud 0.944, ECE 0.083 (n=18) | alto: exactitud 1.000, ECE 0.075 (n=67) | extremo: exactitud 1.000, ECE 0.081 (n=20)
+  === Iteración 3 (campaña 3) ===
+  [AgenteIngesta] 198 observaciones al Blackboard; descartados: 10 borrosos, 12 fuera del agua (descartes falsos: 0, defectos no detectados: 0)
+  [AgenteTurbidez] calibración log(NTU) = 0.992·TPI + 3.448 (r² = 0.742 en 10 pares); correlación log(NTU estimado) vs log(NTU real) = 0.905
+  [Anotador1..Anotador4] propose: 198 propuestas cada uno
+  [AgenteAdjudicador] consenso automático: 119 | escalados por mayoría insuficiente: 14 | por κ de Cohen del lote < 0,8: 65 | re-solicitudes por cambio de versión (HITL): 2
+      m728 request         AgenteAdjudicador -> RevisorHumano [revision-s0-c3-034] re:- | {'muestra': 's0-c3-034', 'version': 2, 'motivo': 'kappa_lote_bajo'}
+      m729 inform          RevisorHumano -> AgenteAdjudicador [revision-s0-c3-034] re:m728 | {'muestra': 's0-c3-034', 'clase_aprobada': 'plastics', 'version': 2}
+      m730 request         AgenteAdjudicador -> RevisorHumano [revision-s0-c3-037] re:- | {'muestra': 's0-c3-037', 'version': 2, 'motivo': 'kappa_lote_bajo'}
+      m731 inform          RevisorHumano -> AgenteAdjudicador [revision-s0-c3-037] re:m730 | {'muestra': 's0-c3-037', 'clase_aprobada': 'flora', 'version': 2}
+      m732 request         AgenteAdjudicador -> RevisorHumano [revision-s0-c3-042] re:- | {'muestra': 's0-c3-042', 'version': 2, 'motivo': 'kappa_lote_bajo'}
+      m733 inform          RevisorHumano -> AgenteAdjudicador [revision-s0-c3-042] re:m732 | {'muestra': 's0-c3-042', 'clase_aprobada': 'other_waste', 'version': 2}
+    (re-solicitud: la muestra cambió de versión durante la espera)
+      m746 request         AgenteAdjudicador -> RevisorHumano [revision-s0-c3-058] re:- | {'muestra': 's0-c3-058', 'version': 3, 'motivo': 'kappa_lote_bajo'}
+  [AgenteCurador] prioridad por bin (déficit de cobertura + debilidad del modelo): {'bajo': 0.006, 'medio': 0.508, 'alto': 0.666, 'extremo': 0.783}
+  [AgenteCurador] 22 pedidos (request) al AgenteSintetizador: submerged_structures/bajo×1, geology/medio×7, flora/medio×4, fauna/medio×13, submerged_structures/medio×6, metals/medio×11, plastics/medio×11, other_waste/medio×2, geology/alto×5, flora/alto×5, fauna/alto×15, submerged_structures/alto×2, metals/alto×20, plastics/alto×12, other_waste/alto×12, geology/extremo×2, flora/extremo×11, fauna/extr …
+    -- debate del lote lote-3-06 --
+      m914 request         AgenteCurador -> AgenteSintetizador [lote-3-06] re:- | {'clase': 'plastics', 'bin': 'medio', 'n': 11}
+      m915 propose         AgenteSintetizador -> AgenteValidador [lote-3-06] re:m914 | ronda 1: 11 muestras, NTU [75, 100, 150], d_far [4.0]
+      m916 accept-proposal AgenteValidador -> AgenteSintetizador [lote-3-06] re:m915 | ronda 1: 10 aceptadas
+      m917 reject-proposal AgenteValidador -> AgenteSintetizador [lote-3-06] re:m915 | ronda 1: 1 rechazadas -> syn0465@100NTU,d_far=4.0: REG-1 {'delta_backscatter': -0.0026, 'contraste_niveles': 60.92, 'frac_saturada': 0.003}
+      m918 propose         AgenteSintetizador -> AgenteValidador [lote-3-06] re:m917 | ronda 2: 1 muestras, NTU [75], d_far [4.0]
+      m919 accept-proposal AgenteValidador -> AgenteSintetizador [lote-3-06] re:m918 | ronda 2: 1 aceptadas
+      m920 inform          AgenteValidador -> Blackboard [lote-3-06] re:- | {'aceptadas': 11}
+    -- debate del lote lote-3-08 --
+      m925 request         AgenteCurador -> AgenteSintetizador [lote-3-08] re:- | {'clase': 'geology', 'bin': 'alto', 'n': 5}
+      m926 propose         AgenteSintetizador -> AgenteValidador [lote-3-08] re:m925 | ronda 1: 5 muestras, NTU [200, 250, 300], d_far [4.0]
+      m927 accept-proposal AgenteValidador -> AgenteSintetizador [lote-3-08] re:m926 | ronda 1: 1 aceptadas
+      m928 reject-proposal AgenteValidador -> AgenteSintetizador [lote-3-08] re:m926 | ronda 1: 4 rechazadas -> syn0476@300NTU,d_far=4.0: REG-2 {'delta_backscatter': 0.0111, 'contraste_niveles': 1.15, 'frac_saturada': 0.578} | syn0477@250NTU,d_far=4.0: REG-2 {'delta_backscatter': 0.0136, 'contraste_niveles': 1.79, 'frac_saturada': 0.497} | syn0478@250NTU,d_far=4.0: REG-2 {'delta_backscatter': 0.0168 …
+      m929 propose         AgenteSintetizador -> AgenteValidador [lote-3-08] re:m928 | ronda 2: 4 muestras, NTU [200, 250], d_far [4.0]
+      m930 accept-proposal AgenteValidador -> AgenteSintetizador [lote-3-08] re:m929 | ronda 2: 3 aceptadas
+      m931 reject-proposal AgenteValidador -> AgenteSintetizador [lote-3-08] re:m929 | ronda 2: 1 rechazadas -> syn0476@250NTU,d_far=4.0: REG-2 {'delta_backscatter': 0.0136, 'contraste_niveles': 1.8, 'frac_saturada': 0.469}
+      m932 propose         AgenteSintetizador -> AgenteValidador [lote-3-08] re:m931 | ronda 3: 1 muestras, NTU [200], d_far [4.0]
+      m933 accept-proposal AgenteValidador -> AgenteSintetizador [lote-3-08] re:m932 | ronda 3: 1 aceptadas
+      m934 inform          AgenteValidador -> Blackboard [lote-3-08] re:- | {'aceptadas': 5}
+  [AgenteValidador] rechazos en la iteración: REG-1 8, REG-2 74, REG-3 83; descartadas tras 3 rondas: 16
+  [AgenteCurador] publica dataset_v3: 1150 muestras (589 reales, 561 sintéticas)
+  [AgenteEvaluador] inform -> AgenteCurador (validación de dataset_v3): bajo: exactitud 1.000, ECE 0.015 (n=56) | medio: exactitud 0.969, ECE 0.034 (n=32) | alto: exactitud 1.000, ECE 0.041 (n=82) | extremo: exactitud 1.000, ECE 0.064 (n=20)
+
+CONCLUSIONES (generadas desde los números)
+1. Calidad de etiquetas (dataset curado): ruido_etiquetas = Monolitico 0.144, RevisionTotal 0.027, SMA 0.011. Orden (mejor primero): SMA < RevisionTotal < Monolitico. SMA vs RevisionTotal: diferencia -0.016 (IC 95 % [-0.022, -0.011]) — SMA es mejor.
+   En esta simulación RevisionTotal NO gana en calidad de etiquetas: el revisor simulado tiene un error propio (2% + 2%·N/450) y decide solo, mientras que en el SMA los ítems con 4 votos unánimes casi nunca están mal porque los errores de los anotadores son independientes. Con errores correlacionados entre anotadores (p. ej. una confusión común a todos) esta ventaja desaparecería; es un supuesto del simulador, no un resultado general.
+2. Uso del humano (HITL): carga_revisor SMA 272 vs RevisionTotal 623 ítems (56% menos). Monolitico no usa revisor (0) y paga con ruido_etiquetas 0.144. El κ de Cohen medio de los anotadores simulados es 0.691 (< 0,8), por eso muchos lotes se escalan: el trade-off calidad/carga depende fuertemente de las tasas de error supuestas.
+3. Validez física de la aumentación: muestras_invalidas_aceptadas = Monolitico 22.5, RevisionTotal 0.2, SMA 0.0. El Debate (generador–crítico) logra cero inválidas en todas las semillas; la regla fija de RevisionTotal también las evita pero renuncia a todo el bin extremo (descarta 189 de 630). Costo del crítico: de los eventos REG-2 del SMA, 80% recaen sobre muestras que la verdad física considera válidas (REG-2 es conservador), y REG-1 casi no se activa con κ = 0,0032.
+4. Cobertura: cobertura_ntu = Monolitico 0.953, RevisionTotal 0.872, SMA 0.987. El Curador concentra el presupuesto en medio/alto/extremo, donde faltan datos de campo.
+5. Modelo de detección bayesiano (clasificador MC-Dropout simplificado):
+   - exactitud_global: Monolitico 0.880, RevisionTotal 0.927, SMA 0.940. SMA vs Monolitico: diferencia +0.059 (IC 95 % [+0.041, +0.077]) — SMA es mejor; SMA vs RevisionTotal: diferencia +0.013 (IC 95 % [+0.003, +0.023]) — SMA es mejor.
+   - ece_global: Monolitico 0.100, RevisionTotal 0.070, SMA 0.048. SMA vs Monolitico: diferencia -0.052 (IC 95 % [-0.071, -0.033]) — SMA es mejor; SMA vs RevisionTotal: diferencia -0.022 (IC 95 % [-0.034, -0.010]) — SMA es mejor.
+   - exactitud_alta_turbidez: Monolitico 0.843, RevisionTotal 0.886, SMA 0.911. SMA vs Monolitico: diferencia +0.067 (IC 95 % [+0.034, +0.100]) — SMA es mejor; SMA vs RevisionTotal: diferencia +0.024 (IC 95 % [+0.007, +0.042]) — SMA es mejor.
+   - ece_alta_turbidez: Monolitico 0.158, RevisionTotal 0.132, SMA 0.095. SMA vs Monolitico: diferencia -0.063 (IC 95 % [-0.090, -0.036]) — SMA es mejor; SMA vs RevisionTotal: diferencia -0.037 (IC 95 % [-0.054, -0.021]) — SMA es mejor.
+   - Meta ECE ≤ 0,05: la cumplen SMA en global; en alta turbidez la ECE es Monolitico 0.158, RevisionTotal 0.132, SMA 0.095 (ninguna cumple la meta).
+6. Hipótesis refutable de 03 §3 (IC 95 % pareado): menos ruido de etiquetas que Monolitico: SÍ; cero muestras sintéticas inválidas: SÍ; menor carga_revisor que RevisionTotal: SÍ; mejor exactitud en alta turbidez que Monolitico: SÍ; menor ECE en alta turbidez que Monolitico: SÍ. Veredicto: se sostiene en este escenario.
+7. Sensibilidad a κ del Sintetizador (exactitud_alta_turbidez a κ = 0,0020 / 0,0032 / 0,0045): Monolitico 0.837 / 0.855 / 0.853; RevisionTotal 0.889 / 0.895 / 0.907; SMA 0.929 / 0.921 / 0.929. La exactitud del modelo es prácticamente insensible a κ en este rango (variación ≤ 0,02). Lo que sí cambia es la validez de la aumentación: muestras_invalidas_aceptadas de Monolitico 0.3 / 21.3 / 68.7; el SMA mantiene 0.0 / 0.0 / 0.0 a costa de descartar 10 / 79 / 199 muestras. La calibración de κ con pares imagen–NTU sigue siendo necesaria.
+8. Sensibilidad al error de anotadores (factor 0,5 / 1 / 2): ruido_etiquetas Monolitico 0.074 / 0.145 / 0.259; RevisionTotal 0.023 / 0.023 / 0.023; SMA 0.001 / 0.009 / 0.012 | carga_revisor SMA 72 / 273 / 445 (RevisionTotal ≈ 622 siempre). Con anotadores peores el SMA escala más y su carga se acerca a la de RevisionTotal: la ventaja en carga depende de la calidad de los anotadores.
+9. Límite de la realimentación Evaluador→Curador: en la traza (semilla 0) la validación de dataset_v3 da exactitud 1.000 en el bin extremo, pero la prueba con física «verdadera» da 0.905. La validación está dominada por muestras sintéticas (más fáciles y con el B^∞ estimado), así que la señal de «bin débil» es optimista y el reparto del Curador lo guía sobre todo el déficit de cobertura. En la tesis convendría validar por bin con datos reales (pecera/campo) aunque sean pocos.
+10. Advertencia: escenas sintéticas procedurales, anotadores y revisor simulados, aumentación de la tesis con constantes ilustrativas sin calibrar y clasificador MC-Dropout simplificado (no WA-YOLO/YSOOB, no mAP real). El demo prueba la lógica de coordinación para producir los tres productos (dataset curado, algoritmo de aumentación, modelo de detección bayesiano), no su desempeño final.
+
+Figuras: 04_fig_aumentacion.png, 04_fig_curacion.png, 04_fig_metricas.png, 04_fig_por_ntu.png | Contrato: 04_resultados_demo.json

@@ -1,0 +1,394 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+% ---------------------------------------------------------------- tema
+\usetheme{metropolis}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{microtype}
+
+% ---------------------------------------------------------------- paleta
+% Misma paleta categórica validada (CVD) usada en las gráficas del notebook.
+\definecolor{azul}{HTML}{2a78d6}
+\definecolor{naranja}{HTML}{eb6834}
+\definecolor{verde}{HTML}{1baf7a}
+\definecolor{amarillo}{HTML}{eda100}
+\definecolor{rosa}{HTML}{e87ba4}
+\definecolor{verdeosc}{HTML}{008300}
+\definecolor{tinta}{HTML}{0b0b0b}
+\definecolor{secundario}{HTML}{52514e}
+\definecolor{mutado}{HTML}{898781}
+\definecolor{superficie}{HTML}{fcfcfb}
+
+\setbeamercolor{frametitle}{bg=azul, fg=white}
+\setbeamercolor{progress bar}{fg=azul, bg=mutado!30}
+\setbeamercolor{normal text}{fg=tinta}
+\setbeamercolor{alerted text}{fg=naranja}
+\setbeamertemplate{frame numbering}[fraction]
+
+\title{Evaluación de una política multiagente}
+\subtitle{PettingZoo / MPE · \texttt{simple\_spread\_v3} · MADDPG}
+\date{Sistemas Multiagentes · UTB}
+\author{}
+
+\newcommand{\fuente}[1]{{\scriptsize\color{mutado} #1}}
+
+\begin{document}
+
+\maketitle
+
+% ============================================================== agenda
+\begin{frame}{Agenda}
+  \tableofcontents
+\end{frame}
+
+\section{Propósito}
+
+\begin{frame}{Qué se pide}
+  Evaluar una política multiagente con \alert{líneas base}, \alert{semillas no vistas}
+  y \alert{métricas pertinentes} — no solo entrenar algo que funcione, sino poder
+  defender con evidencia que funciona mejor que alternativas simples.
+
+  \vspace{1em}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \textbf{Entregables}
+    \begin{itemize}
+      \small
+      \item Ficha del ambiente y configuración
+      \item Curvas con dispersión
+      \item Tabla comparativa
+      \item Ablación explicada
+      \item Límites de validez
+      \item Código
+    \end{itemize}
+    \column{0.5\textwidth}
+    \textbf{Definición de terminado}
+    \begin{itemize}
+      \small
+      \item Entrenamiento y evaluación separados
+      \item Comparación contra línea base
+      \item Resultados negativos se informan
+      \item Ninguna semilla favorita
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{La intuición, antes de los tecnicismos}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+    \textbf{\small Robots aspiradora cubriendo un piso sucio.}
+    \begin{itemize}
+      \footnotesize
+      \item Cada robot decide solo, mirando lo que tiene cerca
+      \item \alert{Ganan como equipo} si las 3 manchas quedan limpias — no
+            importa cuál robot limpió cuál
+      \item Si dos se topan de frente, \alert{chocan} y pierden tiempo
+      \item Nadie les dice por radio qué mancha tomar
+    \end{itemize}
+    \column{0.44\textwidth}
+    \begin{tikzpicture}[scale=0.78, every node/.style={font=\scriptsize}]
+      \draw[rounded corners, draw=mutado, fill=mutado!06] (0,0) rectangle (5.2,4.2);
+      \foreach \p in {{1.0,3.3}, {4.2,3.6}, {2.6,0.8}} {
+        \fill[mutado!55] (\p) circle (2.6pt);
+      }
+      \draw[-{Stealth[length=1.8mm]}, azul, thick] (0.6,0.6) .. controls (0.8,2.0) .. (1.0,3.3);
+      \fill[azul] (0.6,0.6) circle (5pt);
+      \draw[-{Stealth[length=1.8mm]}, naranja, thick] (4.8,0.5) .. controls (4.6,2.2) .. (4.2,3.6);
+      \fill[naranja] (4.8,0.5) circle (5pt);
+      \draw[-{Stealth[length=1.8mm]}, verde, thick] (2.5,3.9) .. controls (2.6,2.5) .. (2.6,0.8);
+      \fill[verde] (2.5,3.9) circle (5pt);
+      \node[rotate=25, naranja!70!black] at (3.6,2.0) {\scriptsize $\times$ ¡cuidado!};
+    \end{tikzpicture}
+  \end{columns}
+
+  \vspace{0.6em}
+  \begin{center}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{@{}rcl@{\hspace{2.2em}}rcl@{}}
+    robot & $\rightarrow$ & agente & equipo limpia todo & $\rightarrow$ & recompensa compartida \\
+    mancha & $\rightarrow$ & landmark & choque entre robots & $\rightarrow$ & penalización individual
+  \end{tabular}
+  \end{center}
+  \vspace{0.4em}
+  \fuente{No es solo una metáfora: la cobertura multi-robot es una aplicación real de este tipo de entorno.}
+\end{frame}
+
+\section{Ambiente}
+
+\begin{frame}{\texttt{simple\_spread\_v3} (paquete \texttt{mpe2})}
+  \textbf{MPE se separó de PettingZoo} en un paquete independiente
+  (\texttt{mpe2==1.1.1}) — primer hallazgo al instalar de verdad en vez de
+  confiar en documentación vieja.
+
+  \vspace{0.5em}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\textwidth}
+    \begin{itemize}
+      \item 3 agentes, 3 landmarks, cooperativo puro
+      \item API \emph{Parallel}: todos actúan a la vez
+      \item Observación local: 18 valores (posiciones \emph{relativas})
+      \item Acción continua: \texttt{Box(0,1,(5,))}
+      \item \texttt{max\_cycles=25}, con \texttt{terminate\_on\_success}
+    \end{itemize}
+    \column{0.45\textwidth}
+    \fuente{Todo verificado contra el código fuente instalado,\\no contra memoria ni documentación.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{La recompensa, con precisión}
+  \[
+    \text{reward}_i = \underbrace{\text{global}}_{\text{cobertura compartida}} \cdot (1-\lambda)
+    \;+\; \underbrace{\text{local}_i}_{\text{colisión propia}} \cdot \lambda
+    \qquad \lambda = \texttt{local\_ratio}
+  \]
+
+  \vspace{0.5em}
+  \begin{alertblock}{La asimetría real del parámetro}
+    La penalización de colisión vive \textbf{solo} en el componente individual;
+    la cobertura de landmarks vive \textbf{solo} en el componente compartido.
+    No es un promedio simétrico entre ``yo'' y ``el equipo''.
+  \end{alertblock}
+
+  \begin{itemize}
+    \item $\lambda=0$: sin penalización de colisión en la señal de aprendizaje
+    \item $\lambda=1$: sin señal de cobertura — \emph{no moverse} es óptimo trivial
+    \item $\lambda=0.5$: balance (valor por defecto, variante principal)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Fuente de no estacionariedad}
+  Los 3 agentes aprenden \textbf{a la vez}: desde la perspectiva de uno solo,
+  la dinámica efectiva del entorno cambia porque los otros dos también cambian
+  de política.
+
+  \begin{center}
+  \begin{tikzpicture}[
+      every node/.style={font=\small},
+      agente/.style={draw, rounded corners, fill=azul!12, minimum width=2.6cm, minimum height=0.9cm, align=center},
+      critico/.style={draw, rounded corners, fill=naranja!15, minimum width=5.6cm, minimum height=0.9cm, align=center}
+    ]
+    \node[agente] (a1) at (0,2) {Actor 1\\\scriptsize obs. local};
+    \node[agente] (a2) at (4,2) {Actor 2\\\scriptsize obs. local};
+    \node[agente] (a3) at (8,2) {Actor 3\\\scriptsize obs. local};
+    \node[critico] (c) at (4,0) {Crítico $i$: estado global + acciones de TODOS\\\scriptsize (solo en entrenamiento)};
+    \draw[-{Stealth[length=2mm]}, secundario] (a1) -- (c);
+    \draw[-{Stealth[length=2mm]}, secundario] (a2) -- (c);
+    \draw[-{Stealth[length=2mm]}, secundario] (a3) -- (c);
+  \end{tikzpicture}
+  \end{center}
+  \fuente{La ejecución sigue siendo descentralizada: cada actor solo ve su obs. local. La no estacionariedad no desaparece; se mitiga en la señal que entrena al crítico.}
+\end{frame}
+
+\section{Diseño experimental}
+
+\begin{frame}{Qué se compara}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.33\textwidth}
+    \begin{block}{\color{azul}Aleatoria}
+      \small \texttt{Uniform(0,1)}\textsuperscript{5} por paso. Costo de entrenamiento: 0.
+    \end{block}
+    \column{0.33\textwidth}
+    \begin{block}{\color{naranja}Heurística}
+      \small Va al landmark más cercano, \textbf{sin coordinarse}. Debilidad conocida y medida, no escondida.
+    \end{block}
+    \column{0.33\textwidth}
+    \begin{block}{\color{verde}MADDPG}
+      \small Centralized Training, Decentralized Execution (Lowe et al., 2017)
+    \end{block}
+  \end{columns}
+
+  \vspace{1em}
+  \begin{exampleblock}{Separación entrenamiento / evaluación}
+    \texttt{SEEDS\_TRAIN} y \texttt{SEEDS\_EVAL} nunca se solapan —
+    \textbf{verificado por aserción en el código}, no solo declarado en el texto.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{MADDPG: qué hace cada pieza}
+  \begin{itemize}
+    \item \textbf{Actor} (por agente): observación local $\rightarrow$ acción en $[0,1]^5$ vía sigmoide
+    \item \textbf{Crítico} (por agente): estado global + acciones de \textbf{todos} $\rightarrow$ valor $Q$
+    \item Gradiente del actor: reemplaza la acción propia por la política actual,
+          mantiene las de los demás tal como se muestrearon del buffer
+    \item Redes objetivo con actualización suave (\emph{soft update}, $\tau$)
+  \end{itemize}
+
+  \vspace{0.5em}
+  \begin{alertblock}{Hallazgo empírico, no teórico}
+    Con tasas de aprendizaje agresivas y \textbf{sin} recorte de gradiente, el
+    entrenamiento diverge en este entorno — se comprobó ejecutando, no se asumió.
+    \texttt{clip\_grad\_norm\_} es necesario, no cosmético.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Métricas}
+  \begin{columns}[T,onlytextwidth]
+  \column{0.5\textwidth}
+  \small
+  \begin{itemize}
+    \item Retorno (media $\pm$ dt entre semillas)
+    \item Tasa de éxito (landmarks cubiertos)
+    \item Colisiones por episodio
+    \item Longitud de episodio
+    \item Estabilidad entre semillas
+    \item Costo de entrenamiento
+  \end{itemize}
+  \column{0.5\textwidth}
+  \begin{block}{\small Equidad: índice de Jain}
+    \footnotesize
+    \[ J = \frac{(\sum_i \text{costo}_i)^2}{n \sum_i \text{costo}_i^2}, \quad \text{costo}_i = -\text{retorno}_i \]
+    Válido porque reward$\le 0$ \textbf{siempre} en este entorno (propiedad
+    demostrable, no supuesta) $\Rightarrow$ costo$\ge 0$ siempre.
+  \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Ablación: \texttt{local\_ratio}}
+  Parámetro \textbf{nativo} del entorno — no una recompensa inventada para la tarea.
+
+  \begin{center}
+  \begin{tikzpicture}
+    \draw[-{Stealth[length=2mm]}, thick, secundario] (0,0) -- (10,0);
+    \foreach \x/\lbl in {0/0.0, 5/0.5, 10/1.0} {
+      \draw[thick] (\x,0.08) -- (\x,-0.08);
+      \node[below, font=\footnotesize] at (\x,-0.15) {\lbl};
+    }
+    \node[above, align=center, font=\scriptsize, text width=3.2cm] at (0,0.9) {Solo cobertura compartida\\(sin freno de colisión)};
+    \node[above, align=center, font=\scriptsize, text width=3.2cm] at (5,0.9) {Balance\\(variante principal)};
+    \node[above, align=center, font=\scriptsize, text width=3.2cm] at (10,0.9) {Solo colisión propia\\(no moverse es óptimo)};
+  \end{tikzpicture}
+  \end{center}
+
+  \begin{block}{Predicción, verificada empíricamente}
+    Con $\lambda=1.0$ el retorno debería acercarse a 0 (política trivial).
+    \textbf{Así ocurrió} incluso con un presupuesto mínimo de episodios —
+    confirma que la lectura del mecanismo de recompensa era correcta.
+  \end{block}
+\end{frame}
+
+\section{Resultados}
+
+\begin{frame}{Tabla comparativa}
+  \fuente{Corrida de referencia reducida: 400 episodios (el notebook documenta y usa 2000).
+  3 semillas de entrenamiento, 7 de evaluación, nunca solapadas.}
+  \begin{table}
+    \footnotesize
+    \begin{tabular}{lccccc}
+      \toprule
+      \textbf{Política} & \textbf{Retorno} & \textbf{Éxito} & \textbf{Equidad} & \textbf{Colisiones} & \textbf{Entren.} \\
+      \midrule
+      aleatoria & $-65.72\pm23.04$ & 0\% & 1.000 & $0.57\pm1.05$ & 0 \\
+      heurística & $-37.02\pm24.02$ & 29\% & 0.996 & $3.86\pm3.09$ & 0 \\
+      MADDPG ($\lambda{=}0.5$) & $-70.74\pm22.16$ & 0\% & 1.000 & $0.62\pm1.02$ & 1200 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{0.5em}
+  \begin{alertblock}{Resultado negativo, informado tal cual}
+    \small Con este presupuesto, MADDPG \textbf{no supera} a la aleatoria ni se
+    acerca a la heurística. La curva (siguiente lámina) muestra mejora real
+    pero lenta — consistente con que el presupuesto es insuficiente, no con
+    un error del algoritmo.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Curva de entrenamiento}
+  \begin{center}
+    \includegraphics[width=0.78\textwidth]{ref_curva_entrenamiento.png}
+  \end{center}
+  \fuente{Media $\pm$ desviación estándar entre 3 semillas de entrenamiento — dispersión real, no una sola corrida.}
+\end{frame}
+
+\begin{frame}{Verlo, no solo medirlo}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.25\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{cuadro_sin_entrenar.png}\\
+    \footnotesize\textbf{Episodio 0}\\\tiny sin entrenar: casi no se mueve
+    \column{0.25\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{cuadro_entrenado_inicio.png}\\
+    \footnotesize\textbf{Episodio 1399}\\\tiny arranca
+    \column{0.25\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{cuadro_entrenado_medio.png}\\
+    \footnotesize\textbf{Episodio 1399}\\\tiny a mitad de camino
+    \column{0.25\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{cuadro_entrenado_fin.png}\\
+    \footnotesize\textbf{Episodio 1399}\\\tiny cierre — cámara ampliada
+  \end{columns}
+  \vspace{0.6em}
+  \begin{alertblock}{Otro resultado negativo, mostrado tal cual}
+    \small En \textbf{esta semilla}, el agente dejó de estar inmóvil pero el movimiento
+    \textbf{no se volvió dirigido}: termina más lejos de los landmarks que al empezar
+    (nótese la cámara ampliada — en \texttt{simple\_spread} no hay penalización por salirse
+    de $[-1,1]$). Es la razón exacta por la que nunca se reporta una sola semilla.
+  \end{alertblock}
+  \fuente{En vivo: \texttt{progreso\_entrenamiento.gif} (0$\to$1399) o \texttt{resultado\_final.gif}; cada agente rotula a qué landmark apunta.}
+\end{frame}
+
+\begin{frame}{Ablación: resultado}
+  \begin{center}
+    \includegraphics[width=0.95\textwidth]{ref_ablacion_local_ratio.png}
+  \end{center}
+  \vspace{0.3em}
+  \footnotesize $\lambda{=}1.0$ confirma la predicción (retorno $\approx 0$) y además
+  es la que \textbf{peor reparte el costo} (equidad 0.82 frente a 1.00): sin señal
+  de cobertura, la suerte en colisiones pesa proporcionalmente más entre agentes.
+\end{frame}
+
+\section{Límites y cierre}
+
+\begin{frame}{Límites de validez}
+  \small
+  \begin{itemize}
+    \item Sin búsqueda sistemática de hiperparámetros (diagnóstico manual breve)
+    \item Presupuesto de episodios acotado por el presupuesto de cómputo del curso —
+          literatura publicada entrena por decenas de miles de episodios
+    \item \texttt{terminate\_on\_success=True} es una desviación deliberada del
+          valor por defecto del paquete (para que la longitud de episodio informe)
+    \item La heurística no coordina entre agentes: limitación conocida, visible
+          en las métricas (más colisiones, menos éxito del posible)
+    \item Un solo entorno de la familia MPE: no se extrapola sin más a entornos
+          competitivos o con comunicación explícita
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Definición de terminado}
+  \begin{itemize}
+    \item[\checkmark] Entrenamiento y evaluación separados (verificado por aserción)
+    \item[\checkmark] Comparación contra dos líneas base, no solo ``sin entrenar''
+    \item[\checkmark] Resultados negativos reportados con el mismo formato
+    \item[\checkmark] Ninguna métrica sobre una sola semilla: siempre $\ge$ 5 semillas de evaluación agregadas
+  \end{itemize}
+
+  \vspace{1em}
+  \begin{alertblock}{Un bug real, encontrado ejecutando}
+    La primera versión derivaba semillas de entrenamiento que, para una semilla,
+    coincidían exactamente con las de evaluación (7 de 2000 episodios). La
+    aserción de alto nivel entre listas no lo detectaba. Corregido con un
+    desplazamiento que lo garantiza \textbf{por construcción}.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Código y reproducibilidad}
+  \begin{itemize}
+    \item \texttt{evaluacion\_marl\_pettingzoo.ipynb} — pipeline completo (Colab)
+    \item \texttt{README\_evaluacion\_marl.md} — ficha del ambiente, diseño, límites
+    \item \texttt{MANIFIESTO\_IA\_evaluacion\_marl.md} — uso de IA declarado
+    \item \texttt{config\_marl.json} / \texttt{resultados\_marl.csv} — configuración y resultados exportados
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[standout]
+  Preguntas
+\end{frame}
+
+\end{document}

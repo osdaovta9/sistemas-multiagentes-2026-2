@@ -1,0 +1,152 @@
+{
+  "eval": {
+    "aleatoria": {
+      "retorno_medio": -65.7183993141927,
+      "retorno_std": 23.042997292679743,
+      "pasos_medio": 25.0,
+      "pasos_std": 0.0,
+      "colisiones_medio": 0.5714285714285714,
+      "colisiones_std": 1.049781318335648,
+      "tasa_exito": 0.0,
+      "tasa_exito_std": 0.0,
+      "equidad_medio": 0.9998881353640698,
+      "equidad_std": 0.00024289696383221747,
+      "n_semillas": 7,
+      "semillas": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006
+      ]
+    },
+    "heurística": {
+      "retorno_medio": -37.01800551060938,
+      "retorno_std": 24.02448163156736,
+      "pasos_medio": 20.142857142857142,
+      "pasos_std": 7.698396334461417,
+      "colisiones_medio": 3.857142857142857,
+      "colisiones_std": 3.0904725218262765,
+      "tasa_exito": 0.2857142857142857,
+      "tasa_exito_std": 0.45175395145262565,
+      "equidad_medio": 0.9964045840555528,
+      "equidad_std": 0.006591133692553732,
+      "n_semillas": 7,
+      "semillas": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006
+      ]
+    },
+    "MADDPG (local_ratio=0.5)": {
+      "retorno_medio": -70.73631616123755,
+      "retorno_std": 22.159215839954545,
+      "pasos_medio": 25.0,
+      "pasos_std": 0.0,
+      "colisiones_medio": 0.619047619047619,
+      "colisiones_std": 1.0177870180818156,
+      "tasa_exito": 0.0,
+      "tasa_exito_std": 0.0,
+      "equidad_medio": 0.9998690751433879,
+      "equidad_std": 0.00021214656178464408,
+      "n_semillas": 7,
+      "semillas": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006
+      ]
+    },
+    "MADDPG (local_ratio=0.0)": {
+      "retorno_medio": -143.86633394796635,
+      "retorno_std": 23.794970148172776,
+      "pasos_medio": 25.0,
+      "pasos_std": 0.0,
+      "colisiones_medio": 1.0476190476190477,
+      "colisiones_std": 1.446457907795722,
+      "tasa_exito": 0.0,
+      "tasa_exito_std": 0.0,
+      "equidad_medio": 1.0,
+      "equidad_std": 1.4693207514763778e-16,
+      "n_semillas": 7,
+      "semillas": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006
+      ]
+    },
+    "MADDPG (local_ratio=1.0)": {
+      "retorno_medio": -2.0952380952380953,
+      "retorno_std": 2.3153345657557196,
+      "pasos_medio": 25.0,
+      "pasos_std": 0.0,
+      "colisiones_medio": 1.0476190476190477,
+      "colisiones_std": 1.1576672828778598,
+      "tasa_exito": 0.0,
+      "tasa_exito_std": 0.0,
+      "equidad_medio": 0.8201058201058201,
+      "equidad_std": 0.16016636334037923,
+      "n_semillas": 7,
+      "semillas": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006
+      ]
+    }
+  },
+  "costo": {
+    "aleatoria": {
+      "episodios": 0,
+      "segundos": 0.0
+    },
+    "heurística": {
+      "episodios": 0,
+      "segundos": 0.0
+    },
+    "MADDPG (local_ratio=0.5)": {
+      "episodios": 1200,
+      "segundos": 138.0
+    },
+    "MADDPG (local_ratio=0.0)": {
+      "episodios": 1200,
+      "segundos": 136.2
+    },
+    "MADDPG (local_ratio=1.0)": {
+      "episodios": 1200,
+      "segundos": 139.7
+    }
+  },
+  "segundos_total": 416.28631258010864,
+  "episodios": 400,
+  "seeds_train": [
+    0,
+    1,
+    2
+  ],
+  "seeds_eval": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006
+  ]
+}
