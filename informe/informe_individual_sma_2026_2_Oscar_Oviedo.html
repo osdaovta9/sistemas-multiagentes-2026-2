@@ -44,6 +44,9 @@
   .card { border-top: 3px solid var(--green); background: #f7faf2; padding: 6pt 8pt; break-inside: avoid; font-size: 9.8pt; }
   .card b { color: var(--navy); display: block; margin-bottom: 2pt; }
   .pb { break-before: page; }
+  a.fl, a.fl code { color: #1a6fb0; text-decoration: none; }
+  a.fl { border-bottom: 1px dotted #2DB4E1; }
+  a.repo { text-decoration: none; border-bottom: 1px solid #2DB4E1; }
   .repo { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; color: var(--navy); }
 
   /* Portada */
@@ -86,7 +89,7 @@
       <div><span>Institución</span>Universidad Tecnológica de Bolívar</div>
       <div><span>Fecha de entrega</span>4 de diciembre de 2026</div>
     </div>
-    <div class="box"><p><b class="repo">Soporte verificable:</b> todo el código, los resultados, las presentaciones y este informe están en <span class="repo">github.com/osdaovta9/sistemas-multiagentes-2026-2</span>. La sección 1.5 indica la carpeta de cada entregable.</p></div>
+    <div class="box"><p><b class="repo">Soporte verificable:</b> todo el código, los resultados, las presentaciones y este informe están en <a class="repo" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2">github.com/osdaovta9/sistemas-multiagentes-2026-2</a>. La sección 1.5 indica la carpeta de cada entregable, y cada archivo citado en el texto enlaza a su versión en el repositorio.</p></div>
 
     <h3 style="margin-top:4pt">Resumen</h3>
   <p class="resumen">Este informe responde a los tres puntos solicitados para la sesión del 5 de diciembre. En desarrollos recojo
@@ -103,7 +106,7 @@
   <table>
     <tr><th style="width:28%">Punto solicitado</th><th style="width:13%">Sección</th><th>Contenido y anexos</th></tr>
     <tr><td>1. Desarrollos y repositorios</td><td>Sección 1</td><td>Tres desarrollos individuales y una exposición grupal, con resultados, métricas y ubicación de los entregables.</td></tr>
-    <tr><td>2. Sustentación de la presentación final</td><td>Sección 2</td><td>Problema, arquitectura, ciclo de curación, hipótesis refutable y resultados del demo. Anexos: <code>05_presentacion.pptx</code>, notebook y guion.</td></tr>
+    <tr><td>2. Sustentación de la presentación final</td><td>Sección 2</td><td>Problema, arquitectura, ciclo de curación, hipótesis refutable y resultados del demo. Anexos: <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/05_presentacion.pptx"><code>05_presentacion.pptx</code></a>, notebook y guion.</td></tr>
     <tr><td>3. Reto en el que participo</td><td>Sección 3</td><td>SemEval-2027 Task 2 (DiCo-NLI) y MMCultureQA: objetivo, datos, métricas, calendario y estado.</td></tr>
   </table>
   </div>
@@ -117,28 +120,28 @@ con su fecha, su modalidad y dónde se pueden consultar.</p>
 
 <table>
   <tr><th>Desarrollo o actividad</th><th>Fecha</th><th>Modalidad</th><th>Entregables</th></tr>
-  <tr><td>Debate político multiagente sobre Ollama, con métricas y servidor MCP</td><td>18 sep 2026</td><td>Individual</td><td><code>01_debate_ollama/</code></td></tr>
-  <tr><td>Chat grupal multiagente (Gemma + web + Telegram)</td><td>24–25 sep 2026</td><td>Individual</td><td><code>02_chat_multiagente_telegram/</code></td></tr>
-  <tr><td>Evaluación de una política multiagente: MADDPG en PettingZoo/MPE</td><td>2 oct 2026</td><td>Individual</td><td><code>03_evaluacion_marl_pettingzoo/</code></td></tr>
-  <tr><td>Exposición de la semana 11: patrones de orquestación</td><td>23 oct 2026</td><td>Grupal (5)</td><td><code>04_exposicion_semana11/</code> (resumen)</td></tr>
-  <tr><td>SMA para los tres productos de la tesis (presentación final)</td><td>Nov 2026</td><td>Individual</td><td><code>05_presentacion_final_sma_tesis/</code></td></tr>
-  <tr><td>SemEval-2027: Task 2 (DiCo-NLI) y MMCultureQA</td><td>Dic 2026 – ene 2027</td><td>Reto internacional</td><td><code>06_retos_semeval2027/</code></td></tr>
+  <tr><td>Debate político multiagente sobre Ollama, con métricas y servidor MCP</td><td>18 sep 2026</td><td>Individual</td><td><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/01_debate_ollama"><code>01_debate_ollama/</code></a></td></tr>
+  <tr><td>Chat grupal multiagente (Gemma + web + Telegram)</td><td>24–25 sep 2026</td><td>Individual</td><td><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/02_chat_multiagente_telegram"><code>02_chat_multiagente_telegram/</code></a></td></tr>
+  <tr><td>Evaluación de una política multiagente: MADDPG en PettingZoo/MPE</td><td>2 oct 2026</td><td>Individual</td><td><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/03_evaluacion_marl_pettingzoo"><code>03_evaluacion_marl_pettingzoo/</code></a></td></tr>
+  <tr><td>Exposición de la semana 11: patrones de orquestación</td><td>23 oct 2026</td><td>Grupal (5)</td><td><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/04_exposicion_semana11"><code>04_exposicion_semana11/</code></a> (resumen)</td></tr>
+  <tr><td>SMA para los tres productos de la tesis (presentación final)</td><td>Nov 2026</td><td>Individual</td><td><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/05_presentacion_final_sma_tesis"><code>05_presentacion_final_sma_tesis/</code></a></td></tr>
+  <tr><td>SemEval-2027: Task 2 (DiCo-NLI) y MMCultureQA</td><td>Dic 2026 – ene 2027</td><td>Reto internacional</td><td><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/06_retos_semeval2027"><code>06_retos_semeval2027/</code></a></td></tr>
 </table>
 <div class="caption">Tabla 1: Desarrollos y actividades del periodo 2026-2.</div>
 
 <h3>1.1 Debate político multiagente sobre Ollama (individual)</h3>
-<p>Fue mi primer sistema del curso. Tres agentes locales conversan por consola sobre un tema de política pública:
+<p>Fue mi primer sistema del curso (<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/01_debate_ollama/debate_agentes.py">debate_agentes.py</a>). Tres agentes locales conversan por consola sobre un tema de política pública:
 un <b>Moderador</b> neutral que abre, pregunta y cierra con un resumen, <b>Valentina</b> (economista, perspectiva
 progresista) y <b>Andrés</b> (abogado y empresario, perspectiva conservadora). Cada agente tiene su propio
 <i>prompt</i> de sistema con reglas explícitas: un párrafo con límite de palabras, responder a lo último que se dijo,
 no repetir argumentos, reconocer los buenos puntos del otro, no insultar y no imitar a políticos reales. Corre sobre
 <code>qwen3:8b</code> en Ollama, ajustado para una GPU RTX 3050 de 6 GB (contexto de 4.096 tokens y modo de
 razonamiento desactivado).</p>
-<p>Para no evaluar los debates “a ojo” escribí <code>metricas_debate.py</code>, que calcula sin librerías externas el
+<p>Para no evaluar los debates “a ojo” escribí <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/01_debate_ollama/metricas_debate.py"><code>metricas_debate.py</code></a>, que calcula sin librerías externas el
 cumplimiento de la longitud, la repetición entre intervenciones, la riqueza léxica (TTR), cuántas veces cada debatiente
 nombra al rival o abre concediendo, y si el moderador dirige bien las preguntas. Por último, en
-<code>servidor_mcp.py</code> expuse el debate como una herramienta del <i>Model Context Protocol</i>
-(<code>generar_debate(tema, rondas)</code>), de modo que otro agente pueda pedir un debate y recibir la transcripción.</p>
+<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/01_debate_ollama/servidor_mcp.py"><code>servidor_mcp.py</code></a> expuse el debate como una herramienta del <i>Model Context Protocol</i>
+(<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/01_debate_ollama/servidor_mcp.py"><code>generar_debate(tema, rondas)</code></a>), de modo que otro agente pueda pedir un debate y recibir la transcripción.</p>
 
 <table>
   <tr><th>Tema</th><th class="num">Turnos</th><th class="num">Palabras/turno</th><th class="num">Cumple longitud</th><th class="num">Enrutamiento correcto</th></tr>
@@ -146,14 +149,14 @@ nombra al rival o abre concediendo, y si el moderador dirige bien las preguntas.
   <tr><td>Seguridad en Colombia</td><td class="num">10</td><td class="num">82,3</td><td class="num">83 %</td><td class="num">67 %</td></tr>
   <tr><td>Educación pública</td><td class="num">10</td><td class="num">84,7</td><td class="num">67 %</td><td class="num">100 %</td></tr>
 </table>
-<div class="caption">Tabla 2: Métricas automáticas de tres de los seis debates generados el 18 de septiembre (<code>resultados.csv</code>).</div>
+<div class="caption">Tabla 2: Métricas automáticas de tres de los <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/01_debate_ollama/">seis debates</a> generados el 18 de septiembre (<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/01_debate_ollama/resultados.csv"><code>resultados.csv</code></a>).</div>
 <p>Las métricas mostraron dos problemas que motivaron el siguiente desarrollo: con dos voces fijas el debate se vuelve
 predecible, y el orden de turnos rígido (moderador → Valentina → Andrés) no deja que hable quien tiene algo que aportar.</p>
 
 <h3>1.2 Chat grupal multiagente con Gemma, búsqueda web y Telegram (individual)</h3>
 <p>Es la evolución del debate. Seis agentes con oficio y personalidad propios (periodista de datos, ingeniero,
 socióloga, emprendedor, abogada y filósofo) más un <b>Coordinador</b> conversan sobre el tema que se les proponga.
-Corre sobre Gemma 3 en Google Colab, los agentes consultan la web (DuckDuckGo con respaldo en Wikipedia) antes de
+Corre sobre Gemma 3 en Google Colab (<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/02_chat_multiagente_telegram/chat_multiagente_telegram.ipynb">notebook</a>, documentado en su <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/02_chat_multiagente_telegram/README.md">README</a>), los agentes consultan la web (DuckDuckGo con respaldo en Wikipedia) antes de
 opinar y el sistema puede operar en el notebook o en un grupo real de Telegram, con un bot por agente.</p>
 <p><b>Turno por subasta.</b> El turno de palabra se trata como un recurso escaso. El Coordinador emite un
 <code>cfp</code>, cada agente responde con un <code>propose</code> cuya puja es una función de utilidad, y el
@@ -213,22 +216,22 @@ real pero lenta, coherente con que la literatura entrena MADDPG en este entorno 
 La ablación sí confirmó lo que predije al leer el código del entorno: con λ = 1 desaparece la señal de cobertura y
 quedarse quieto es óptimo, así que el retorno converge a ≈ 0 y es la variante que peor reparte el costo (Jain 0,82);
 con λ = 0 los agentes persiguen los <i>landmarks</i> sin freno ante las colisiones y obtienen el peor retorno. También
-generé un GIF con trayectorias reales de entrenamiento, que muestra otro resultado negativo: en una semilla el agente
+generé un <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/03_evaluacion_marl_pettingzoo/progreso_entrenamiento.gif">GIF</a> con trayectorias reales de entrenamiento, que muestra otro resultado negativo: en una semilla el agente
 dejó de estar inmóvil pero su movimiento no se volvió dirigido.</p>
 
 <figure><img src="img/ref_curva_entrenamiento.png" style="width:62%"></figure>
-<div class="caption">Figura 1: Curva de entrenamiento de MADDPG (media ± desviación estándar entre 3 semillas de entrenamiento).</div>
+<div class="caption"><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/03_evaluacion_marl_pettingzoo/ref_curva_entrenamiento.png">Figura 1</a>: Curva de entrenamiento de MADDPG (media ± desviación estándar entre 3 semillas de entrenamiento).</div>
 <figure><img src="img/ref_comparacion_lineas_base.png" style="width:92%"></figure>
-<div class="caption">Figura 2: Comparación de MADDPG contra las líneas base aleatoria y heurística en las semillas de evaluación.</div>
+<div class="caption"><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/03_evaluacion_marl_pettingzoo/ref_comparacion_lineas_base.png">Figura 2</a>: Comparación de MADDPG contra las líneas base aleatoria y heurística en las semillas de evaluación.</div>
 <figure class="strip">
   <img src="img/cuadro_sin_entrenar.png">
   <img src="img/cuadro_entrenado_inicio.png">
   <img src="img/cuadro_entrenado_medio.png">
   <img src="img/cuadro_entrenado_fin.png">
 </figure>
-<div class="caption">Figura 3: Cuadros del GIF de progreso: episodio 0 sin entrenar y episodio 1.399 (inicio, mitad y cierre con cámara ampliada).</div>
-<p>El entregable incluye el notebook reproducible en Colab, un README con la ficha del ambiente verificada contra el
-código fuente instalado, los límites de validez, una presentación en Beamer de 17 láminas y el manifiesto de uso de IA.</p>
+<div class="caption"><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/03_evaluacion_marl_pettingzoo/progreso_entrenamiento.gif">Figura 3</a>: Cuadros del GIF de progreso: episodio 0 sin entrenar y episodio 1.399 (inicio, mitad y cierre con cámara ampliada).</div>
+<p>El entregable incluye el <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/03_evaluacion_marl_pettingzoo/evaluacion_marl_pettingzoo.ipynb">notebook reproducible en Colab</a>, un <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/03_evaluacion_marl_pettingzoo/README_evaluacion_marl.md">README</a> con la ficha del ambiente verificada contra el
+código fuente instalado, los límites de validez, una <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/03_evaluacion_marl_pettingzoo/presentacion.pdf">presentación en Beamer de 17 láminas</a> y el <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/03_evaluacion_marl_pettingzoo/MANIFIESTO_IA_evaluacion_marl.md">manifiesto de uso de IA</a>.</p>
 
 <h3>1.4 Exposición de la semana 11: patrones de orquestación (grupal)</h3>
 <p>El 23 de octubre de 2026 la presentamos con Melanie Valiente, Carlos Agamez, Harold Lagares y Jesús Martínez.
@@ -254,16 +257,16 @@ inyección de fallos entre equipos. Tres de estos patrones (Blackboard, Supervis
 presentación final (sección 2).</p>
 
 <h3>1.5 Ubicación de los entregables</h3>
-<p>Todo el material está publicado en el repositorio <span class="repo">github.com/osdaovta9/sistemas-multiagentes-2026-2</span>, organizado en una carpeta por entregable. El historial de cambios del repositorio y las fechas de los archivos sirven como soporte verificable.</p>
+<p>Todo el material está publicado en el repositorio <a class="repo" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2">github.com/osdaovta9/sistemas-multiagentes-2026-2</a>, organizado en una carpeta por entregable. El historial de cambios del repositorio y las fechas de los archivos sirven como soporte verificable.</p>
 <table>
   <tr><th style="width:36%">Carpeta del repositorio</th><th>Contenido</th></tr>
-  <tr><td><code>01_debate_ollama/</code></td><td>Debate sobre Ollama, métricas automáticas, servidor MCP, seis transcripciones y tabla de métricas.</td></tr>
-  <tr><td><code>02_chat_multiagente_telegram/</code></td><td>Chat grupal de seis agentes con subasta del turno y servicio de Telegram; documentación de diseño.</td></tr>
-  <tr><td><code>03_evaluacion_marl_pettingzoo/</code></td><td>Notebook de MADDPG, README, presentación Beamer, figuras, GIF, scripts para regenerarlo y manifiesto de IA.</td></tr>
-  <tr><td><code>04_exposicion_semana11/</code></td><td>Resumen de la exposición grupal de patrones de orquestación.</td></tr>
-  <tr><td><code>05_presentacion_final_sma_tesis/</code></td><td>Presentación final (<code>05_presentacion.pptx</code>), notebook del demo, resultados, figuras, propuesta de integración y guion.</td></tr>
-  <tr><td><code>06_retos_semeval2027/</code></td><td>Fichas de los retos DiCo-NLI y MMCultureQA y la corrección al <i>starter kit</i>.</td></tr>
-  <tr><td><code>informe/</code></td><td>Este informe en PDF y su fuente HTML.</td></tr>
+  <tr><td><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/01_debate_ollama"><code>01_debate_ollama/</code></a></td><td>Debate sobre Ollama, métricas automáticas, servidor MCP, seis transcripciones y tabla de métricas.</td></tr>
+  <tr><td><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/02_chat_multiagente_telegram"><code>02_chat_multiagente_telegram/</code></a></td><td>Chat grupal de seis agentes con subasta del turno y servicio de Telegram; documentación de diseño.</td></tr>
+  <tr><td><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/03_evaluacion_marl_pettingzoo"><code>03_evaluacion_marl_pettingzoo/</code></a></td><td>Notebook de MADDPG, README, presentación Beamer, figuras, GIF, scripts para regenerarlo y manifiesto de IA.</td></tr>
+  <tr><td><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/04_exposicion_semana11"><code>04_exposicion_semana11/</code></a></td><td>Resumen de la exposición grupal de patrones de orquestación.</td></tr>
+  <tr><td><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/05_presentacion_final_sma_tesis"><code>05_presentacion_final_sma_tesis/</code></a></td><td>Presentación final (<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/05_presentacion.pptx"><code>05_presentacion.pptx</code></a>), notebook del demo, resultados, figuras, propuesta de integración y guion.</td></tr>
+  <tr><td><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/06_retos_semeval2027"><code>06_retos_semeval2027/</code></a></td><td>Fichas de los retos DiCo-NLI y MMCultureQA y la corrección al <i>starter kit</i>.</td></tr>
+  <tr><td><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/tree/main/informe"><code>informe/</code></a></td><td>Este informe en PDF y su fuente HTML.</td></tr>
 </table>
 <div class="caption">Tabla 6: Entregables del semestre.</div>
 
@@ -331,13 +334,13 @@ Curador publica versiones. La aprobación humana va ligada a la versión: si la 
 responde, la aprobación se vuelve a pedir.</p>
 
 <figure><img src="img/04_fig_aumentacion.png" style="width:100%"></figure>
-<div class="caption">Figura 4: Algoritmo de aumentación sobre una escena en 13 niveles de NTU; se marcan las muestras que rechazó el AgenteValidador y la regla que aplicó.</div>
+<div class="caption"><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/04_fig_aumentacion.png">Figura 4</a>: Algoritmo de aumentación sobre una escena en 13 niveles de NTU; se marcan las muestras que rechazó el AgenteValidador y la regla que aplicó.</div>
 <figure><img src="img/04_fig_curacion.png" style="width:100%"></figure>
-<div class="caption">Figura 5: Ciclo de curación (semilla 0): cobertura clase × bin NTU antes y después de publicar <code>dataset_v3</code>, escalamientos al revisor y rechazos del Validador por iteración.</div>
+<div class="caption"><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/04_fig_curacion.png">Figura 5</a>: Ciclo de curación (semilla 0): cobertura clase × bin NTU antes y después de publicar <code>dataset_v3</code>, escalamientos al revisor y rechazos del Validador por iteración.</div>
 
 <h3>2.5 Demo y resultados: escenario «Bahía sintética»</h3>
 <p>Comparé las tres configuraciones con un Monte Carlo de 10 semillas, con las mismas semillas, el mismo presupuesto de
-muestras sintéticas (630) y el mismo conjunto de prueba fijo (364 imágenes). Antes, el notebook ejecuta una
+muestras sintéticas (630) y el mismo conjunto de prueba fijo (364 imágenes). Antes, el <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/04_demo_sma_tesis.ipynb">notebook</a> ejecuta una
 verificación de modelos que pasó <b>12 de 12 pruebas</b> (por ejemplo, que el Blackboard rechace escrituras sobre
 versiones viejas, que el debate termine en ≤ 3 rondas y que ninguna muestra se pierda ni se duplique entre versiones).</p>
 <table>
@@ -350,12 +353,12 @@ versiones viejas, que el debate termine en ≤ 3 rondas y que ninguna muestra se
   <tr><td>Exactitud en alta turbidez ↑</td><td class="num">0,844 ± 0,040</td><td class="num">0,886 ± 0,025</td><td class="num best">0,911 ± 0,022</td></tr>
   <tr><td>ECE en alta turbidez ↓</td><td class="num">0,158 ± 0,035</td><td class="num">0,132 ± 0,024</td><td class="num best">0,095 ± 0,012</td></tr>
 </table>
-<div class="caption">Tabla 7: Resultados del demo (<code>04_resultados_demo.txt</code>, ejecución del 20 de noviembre de 2026).</div>
+<div class="caption">Tabla 7: Resultados del demo (<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/04_resultados_demo.txt"><code>04_resultados_demo.txt</code></a>, ejecución del 20 de noviembre de 2026).</div>
 <p><b>Veredicto: la hipótesis se sostiene en los 5 criterios</b> con intervalos de confianza del 95 % pareados: menos
 ruido de etiquetas que <code>Monolitico</code>, cero muestras sintéticas inválidas, 56 % menos carga del revisor que
 <code>RevisionTotal</code>, y mejor exactitud y menor ECE en alta turbidez que <code>Monolitico</code>.</p>
 <figure><img src="img/04_fig_metricas.png" style="width:100%"></figure>
-<div class="caption">Figura 6: Monte Carlo multisemilla con bandas de dispersión (barras: media; barra negra: ± 1 dt; gris: IC 95 %; puntos: semillas).</div>
+<div class="caption"><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/04_fig_metricas.png">Figura 6</a>: Monte Carlo multisemilla con bandas de dispersión (barras: media; barra negra: ± 1 dt; gris: IC 95 %; puntos: semillas).</div>
 
 <h3>2.6 Por bin NTU, sensibilidad y matices</h3>
 <p>La diferencia aparece donde importa: en el bin <code>extremo</code> la exactitud del SMA es 0,874 frente a 0,839 de
@@ -364,7 +367,7 @@ ruido de etiquetas que <code>Monolitico</code>, cero muestras sintéticas invál
 ∈ {0,0020; 0,0032; 0,0045} la exactitud del SMA en alta turbidez casi no cambia (0,921 a 0,929), pero el
 <code>Monolitico</code> pasa de aceptar 0,3 a 21 y a 69 muestras inválidas: ahí se ve el valor del AgenteValidador.</p>
 <figure><img src="img/04_fig_por_ntu.png" style="width:100%"></figure>
-<div class="caption">Figura 7: Exactitud, ECE e incertidumbre por bin NTU (bajo, medio, alto y extremo) para las tres configuraciones.</div>
+<div class="caption"><a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/04_fig_por_ntu.png">Figura 7</a>: Exactitud, ECE e incertidumbre por bin NTU (bajo, medio, alto y extremo) para las tres configuraciones.</div>
 <p>En la sustentación presenté también los matices, antes de que los preguntaran:</p>
 <ul>
   <li>El SMA tiene menos ruido de etiquetas que <code>RevisionTotal</code> solo por cómo se simuló: cuatro votos con errores <b>independientes</b> casi nunca fallan. Con errores correlacionados esa ventaja desaparece («el consenso no es verdad»). La ganancia robusta es la reducción de la carga del revisor, no la calidad de la etiqueta.</li>
@@ -385,11 +388,11 @@ medidos en la pecera y en campo; aplicar el ciclo al dataset real con anotadores
 por WA-YOLO/YSOOB con MC-Dropout y medir mAP@0.5 y ECE; y usar workflows durables para campañas largas de anotación.
 Cerré con una idea de la semana 1: el número de agentes no es una medida de calidad. Aquí cada agente aporta una
 responsabilidad distinta y medible.</p>
-<p><b>Material de sustentación adjunto.</b> Envío la presentación <code>05_presentacion.pptx</code> (10 diapositivas,
-generada por <code>05_presentacion.py</code>), el notebook del demo <code>04_demo_sma_tesis.ipynb</code> con sus
-resultados (<code>04_resultados_demo.json</code> y <code>.txt</code>), la propuesta de integración
-(<code>03_propuesta_integracion.md</code>) y el guion de la exposición con las preguntas difíciles y sus respuestas
-(<code>06_guion_exposicion.md</code>).</p>
+<p><b>Material de sustentación adjunto.</b> Envío la presentación <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/05_presentacion.pptx"><code>05_presentacion.pptx</code></a> (10 diapositivas,
+generada por <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/05_presentacion.py"><code>05_presentacion.py</code></a>), el notebook del demo <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/04_demo_sma_tesis.ipynb"><code>04_demo_sma_tesis.ipynb</code></a> con sus
+resultados (<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/04_resultados_demo.json"><code>04_resultados_demo.json</code></a> y <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/04_resultados_demo.txt"><code>.txt</code></a>), la propuesta de integración
+(<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/03_propuesta_integracion.md"><code>03_propuesta_integracion.md</code></a>) y el guion de la exposición con las preguntas difíciles y sus respuestas
+(<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/05_presentacion_final_sma_tesis/06_guion_exposicion.md"><code>06_guion_exposicion.md</code></a>).</p>
 
 <!-- ============================ 3. RETOS ============================ -->
 <h2 class="pb">3. Retos: SemEval-2027</h2>
@@ -422,9 +425,9 @@ contaminar la evaluación.</p>
   <li><b>Datos por track monolingüe:</b> 3.042 pares de entrenamiento (881 FORWARD, 881 BACKWARD, 802 EQUIVALENCE y 478 NEGATIVE_OTHER) y 660 de desarrollo; el track mixto tiene 18.252 y 3.960. El test se publica al abrir la evaluación.</li>
   <li><b>Referencia:</b> en el estudio piloto de los organizadores (LREC 2026, inglés) el mejor modelo fue DeBERTa-v3-base, con F1 de 0,75, SoftCons de 0,84 y HardCons de 0,79.</li>
 </ul>
-<p><b>Avance.</b> Cloné el repositorio oficial con los datos de entrenamiento y desarrollo, el scorer y el
+<p><b>Avance</b> (<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/06_retos_semeval2027/dico-nli/README.md">ficha del reto</a>). Cloné el repositorio oficial con los datos de entrenamiento y desarrollo, el scorer y el
 <i>starter kit</i>; monté un entorno con Python 3.12 y PyTorch con CUDA sobre mi GPU RTX 3050 de 6 GB, y verifiqué el
-scorer oficial. Al preparar el entrenamiento encontré y corregí un error del <i>starter kit</i> en Windows: numpy crea
+scorer oficial. Al preparar el entrenamiento encontré y corregí un error del <i>starter kit</i> en Windows (<a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/06_retos_semeval2027/dico-nli/fix_labels_int64_windows.patch">parche</a>): numpy crea
 las etiquetas como <code>int32</code> y la pérdida de entropía cruzada en CUDA exige <code>int64</code>. Los siguientes
 pasos son registrarme en CodaBench, correr la línea base con un encoder multilingüe (XLM-RoBERTa o mDeBERTa) sobre dev,
 y probar técnicas de consistencia, como aumentar los datos invirtiendo pares y etiquetas o forzar la coherencia en la
@@ -432,7 +435,7 @@ inferencia, antes del cierre de la fase de desarrollo el 9 de enero de 2027.</p>
 <p>El reto se conecta con el curso: forzar que las predicciones en ambas direcciones sean coherentes es la misma idea
 del crítico que rechaza con evidencia en el debate generador–crítico de mi presentación final, aplicada a la salida de
 un modelo.</p>
-<p>Enlaces: codabench.org/competitions/18038 · github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI</p>
+<p>Enlaces: <a class="fl" href="https://www.codabench.org/competitions/18038/">codabench.org/competitions/18038</a> · <a class="fl" href="https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI">github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI</a></p>
 
 <h3>3.2 Reto 2: MMCultureQA (Multilingual Multimodal Cultural Question Answering)</h3>
 <p>Dada una imagen y una pregunta sobre ella, el sistema genera una respuesta corta y abierta en el idioma de la
@@ -442,10 +445,10 @@ y Task 2 con la pregunta escrita. Cada idioma es un track con ranking propio. Lo
 hasta 10.000 ejemplos de entrenamiento y 1.000 de desarrollo por track; el audio de entrenamiento es sintético y el
 de test son grabaciones humanas, lo que anticipa un desfase de dominio. La métrica oficial es BERTScore F1. La organiza
 QCRI (HBKU) y el workshop se realizará junto a ACL 2027 en Kioto.</p>
-<p><b>Estado.</b> Documenté la tarea, las reglas y el calendario. Me interesa el track de español, que los
+<p><b>Estado.</b> <a class="fl" href="https://github.com/osdaovta9/sistemas-multiagentes-2026-2/blob/main/06_retos_semeval2027/mmcultureqa/README.md">Documenté</a> la tarea, las reglas y el calendario. Me interesa el track de español, que los
 organizadores anunciaron pero aún no han publicado. Me falta registrarme, descargar los datos y correr las líneas
 base. Le doy prioridad a DiCo-NLI y retomaré esta tarea según el tiempo disponible antes de enero.</p>
-<p>Enlaces: mmcultureqa-semeval27.github.io · github.com/mmcultureqa-semeval27/mmcultureqa</p>
+<p>Enlaces: <a class="fl" href="https://mmcultureqa-semeval27.github.io/">mmcultureqa-semeval27.github.io</a> · <a class="fl" href="https://github.com/mmcultureqa-semeval27/mmcultureqa">github.com/mmcultureqa-semeval27/mmcultureqa</a></p>
 
 </body>
 </html>
